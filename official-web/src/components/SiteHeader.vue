@@ -309,4 +309,28 @@ onBeforeUnmount(() => {
     display: flex;
   }
 }
+
+@media (max-width: 520px) {
+  .header-inner {
+    height: 64px;
+  }
+
+  .brand-en {
+    display: none;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
 </style>

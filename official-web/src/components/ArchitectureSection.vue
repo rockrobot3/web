@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { vReveal } from '../directives/reveal'
+import SectionHeading from './SectionHeading.vue'
 
 const pillars = [
   {
@@ -30,29 +31,30 @@ const pillars = [
 ]
 
 const active = ref(0)
+const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 </script>
 
 <template>
   <section id="architecture" class="section is-dark">
     <div class="container">
-      <div class="section-head" v-reveal>
-        <span class="kicker">ARCHITECTURE · 架构思想</span>
-        <h2>为长期演进而生的机器人系统</h2>
-        <p>
-          洛克三号不把功能缝成一个整体，而是拆成清晰的层次与稳定的契约，
-          让每一项能力都可以独立替换、自由组合，并且跨越芯片继续成立。
-        </p>
-      </div>
+      <SectionHeading
+        index="02"
+        kicker="Architecture"
+        title="为长期演进而生的机器人系统"
+        description="洛克三号不把功能缝成一个整体，而是拆成清晰的层次与稳定的契约，让每一项能力都可以独立替换、自由组合，并且跨越芯片继续成立。"
+        tone="dark"
+      />
 
       <div class="arch">
-        <div class="pillars" v-reveal>
+        <div class="pillars" role="tablist" aria-label="架构设计思想" v-reveal>
           <button
             v-for="(p, i) in pillars"
             :key="p.id"
             type="button"
+            role="tab"
             class="pillar"
             :class="{ active: active === i }"
-            :aria-pressed="active === i"
+            :aria-selected="active === i"
             @click="active = i"
           >
             <span class="pillar-no">{{ p.no }}</span>
@@ -61,9 +63,9 @@ const active = ref(0)
           </button>
         </div>
 
-        <div class="panel" v-reveal="120">
+        <div class="panel" v-reveal="110">
           <transition name="panel" mode="out-in">
-            <div :key="active" class="panel-body">
+            <div :key="active" class="panel-body" role="tabpanel">
               <div class="panel-copy">
                 <h3>{{ pillars[active].title }}</h3>
                 <p>{{ pillars[active].desc }}</p>
@@ -112,20 +114,17 @@ const active = ref(0)
                     />
                     <circle class="hub" cx="210" cy="145" r="46" />
                     <text class="hub-text" x="210" y="150">事件总线</text>
-                    <g
-                      v-for="(label, i) in ['语音', '表情', '运动', '电源', '连接', '认知']"
-                      :key="label"
-                    >
+                    <g v-for="(label, i) in modules" :key="label">
                       <circle
                         class="node"
-                        :cx="210 + Math.cos((i * Math.PI) / 3 - Math.PI / 2) * 128"
-                        :cy="145 + Math.sin((i * Math.PI) / 3 - Math.PI / 2) * 112"
+                        :cx="210 + Math.cos((i * Math.PI) / 3 - Math.PI / 2) * 130"
+                        :cy="145 + Math.sin((i * Math.PI) / 3 - Math.PI / 2) * 114"
                         r="24"
                       />
                       <text
                         class="node-text"
-                        :x="210 + Math.cos((i * Math.PI) / 3 - Math.PI / 2) * 128"
-                        :y="145 + Math.sin((i * Math.PI) / 3 - Math.PI / 2) * 112 + 4"
+                        :x="210 + Math.cos((i * Math.PI) / 3 - Math.PI / 2) * 130"
+                        :y="145 + Math.sin((i * Math.PI) / 3 - Math.PI / 2) * 114 + 4"
                       >
                         {{ label }}
                       </text>
@@ -143,7 +142,7 @@ const active = ref(0)
                       <span class="layer-name">底座层</span>
                       <span class="layer-desc">事件总线 · 注册表 · 硬件抽象 · 看门狗 · 升级</span>
                     </div>
-                    <div class="layer">
+                    <div class="layer column">
                       <span class="layer-name">承载层</span>
                       <div class="carriers">
                         <span>Linux 单板计算机</span>
@@ -156,7 +155,12 @@ const active = ref(0)
 
                 <template v-else>
                   <div class="checks">
-                    <div class="check" v-for="(c, i) in ['契约一致性', '机型配置', '接线事实', '能力在位']" :key="c" :style="{ '--i': i }">
+                    <div
+                      v-for="(c, i) in ['契约一致性', '机型配置', '接线事实', '能力在位']"
+                      :key="c"
+                      class="check"
+                      :style="{ '--i': i }"
+                    >
                       <span class="tick" aria-hidden="true">
                         <svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg>
                       </span>
@@ -180,8 +184,8 @@ const active = ref(0)
 <style scoped>
 .arch {
   display: grid;
-  grid-template-columns: 0.86fr 1.14fr;
-  gap: 22px;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -195,9 +199,10 @@ const active = ref(0)
   display: flex;
   align-items: center;
   gap: 14px;
+  flex: 1;
   padding: 20px 22px;
   border: 1px solid var(--line-dark);
-  border-radius: 14px;
+  border-radius: 15px;
   background: rgba(255, 255, 255, 0.02);
   color: var(--text-on-dark-dim);
   text-align: left;
@@ -217,7 +222,7 @@ const active = ref(0)
   background: linear-gradient(120deg, rgba(255, 106, 26, 0.18), rgba(255, 106, 26, 0.04));
   border-color: rgba(255, 106, 26, 0.65);
   color: #fff;
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 .pillar-no {
@@ -229,7 +234,7 @@ const active = ref(0)
 
 .pillar-title {
   flex: 1;
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
 }
 
@@ -247,39 +252,39 @@ const active = ref(0)
 
 .panel {
   border: 1px solid var(--line-dark);
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
   overflow: hidden;
-  min-height: 420px;
 }
 
 .panel-body {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: 32px;
+  justify-content: space-between;
   gap: 26px;
+  height: 100%;
+  min-height: 472px;
+  padding: 34px 34px 30px;
 }
 
 .panel-copy h3 {
   margin: 0 0 10px;
-  font-size: 22px;
+  font-size: 23px;
   color: #fff;
 }
 
 .panel-copy p {
   font-size: 14.5px;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--text-on-dark-dim);
-  max-width: 520px;
+  max-width: 540px;
 }
 
 .visual {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 210px;
+  min-height: 250px;
 }
 
 .panel-enter-active,
@@ -299,7 +304,7 @@ const active = ref(0)
 
 .split {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 12px;
   width: 100%;
@@ -334,7 +339,7 @@ const active = ref(0)
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -364,7 +369,7 @@ const active = ref(0)
 
 .inject i {
   position: relative;
-  width: 46px;
+  width: 44px;
   height: 2px;
   background: rgba(255, 106, 26, 0.3);
   overflow: hidden;
@@ -381,7 +386,7 @@ const active = ref(0)
 
 .bus-svg {
   width: 100%;
-  max-width: 440px;
+  max-width: 430px;
   height: auto;
 }
 
@@ -422,7 +427,7 @@ const active = ref(0)
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  max-width: 460px;
+  max-width: 470px;
 }
 
 .layer {
@@ -434,6 +439,12 @@ const active = ref(0)
   border-radius: 12px;
   border: 1px solid var(--line-dark);
   background: rgba(255, 255, 255, 0.04);
+}
+
+.layer.column {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .layer.strong {
@@ -457,12 +468,11 @@ const active = ref(0)
 .carriers {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
+  gap: 7px;
 }
 
 .carriers span {
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--line-dark);
   font-size: 11.5px;
@@ -471,10 +481,10 @@ const active = ref(0)
 
 .checks {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   width: 100%;
-  max-width: 460px;
+  max-width: 470px;
 }
 
 .check {
@@ -519,6 +529,7 @@ const active = ref(0)
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 14px 18px;
   margin-top: 4px;
   border-radius: 12px;
@@ -564,12 +575,38 @@ const active = ref(0)
     grid-template-columns: 1fr;
   }
 
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillar {
+    padding: 16px 18px;
+  }
+
   .pillar.active {
     transform: none;
+  }
+
+  .panel-body {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+
+  .visual {
+    min-height: 220px;
   }
 }
 
 @media (max-width: 560px) {
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar-title {
+    font-size: 15px;
+  }
+
   .split {
     grid-template-columns: 1fr;
   }
@@ -583,6 +620,16 @@ const active = ref(0)
     width: 60px;
   }
 
+  .layer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .layer-desc {
+    text-align: left;
+  }
+
   .checks {
     grid-template-columns: 1fr;
   }
@@ -591,8 +638,10 @@ const active = ref(0)
     grid-column: auto;
   }
 
-  .panel-body {
-    padding: 24px 20px;
+  .verdict {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
   }
 }
 </style>

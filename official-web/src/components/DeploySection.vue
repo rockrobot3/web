@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { vReveal } from '../directives/reveal'
+import SectionHeading from './SectionHeading.vue'
 
 const platforms = [
   {
@@ -48,35 +49,43 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 <template>
   <section id="deploy" class="section is-soft">
     <div class="container">
-      <div class="section-head is-center" v-reveal>
-        <span class="kicker">DEPLOY · 跨平台部署</span>
-        <h2>换一块板，3 天上机</h2>
-        <p>
-          部署到新平台不是重写项目，而是补充平台适配与一份机型配置。
-          从 Linux 单板机到 ESP32 微控制器，同一套能力契约始终成立。
-        </p>
-      </div>
+      <SectionHeading
+        index="03"
+        kicker="Deploy"
+        title="换一块板，3 天上机"
+        description="部署到新平台不是重写项目，而是补充平台适配与一份机型配置。从 Linux 单板机到 ESP32 微控制器，同一套能力契约始终成立。"
+      />
 
-      <div class="switcher" role="tablist" aria-label="选择硬件平台" v-reveal>
-        <button
-          v-for="(p, i) in platforms"
-          :key="p.id"
-          type="button"
-          role="tab"
-          class="switch-btn"
-          :class="{ active: current === i }"
-          :aria-selected="current === i"
-          @click="current = i"
-        >
-          {{ p.label }}
-        </button>
+      <div class="deploy-top" v-reveal>
+        <div class="switcher" role="tablist" aria-label="选择硬件平台" :style="{ '--i': current }">
+          <span class="pill" aria-hidden="true"></span>
+          <button
+            v-for="(p, i) in platforms"
+            :key="p.id"
+            type="button"
+            role="tab"
+            class="switch-btn"
+            :class="{ active: current === i }"
+            :aria-selected="current === i"
+            @click="current = i"
+          >
+            {{ p.label }}
+          </button>
+        </div>
       </div>
 
       <div class="stage" v-reveal="100">
         <div class="board-col">
           <div class="board-wrap">
             <transition name="board" mode="out-in">
-              <svg v-if="active.id === 'linux'" key="linux" class="board" viewBox="0 0 300 210" role="img" aria-label="Linux 单板计算机示意">
+              <svg
+                v-if="active.id === 'linux'"
+                key="linux"
+                class="board"
+                viewBox="0 0 300 210"
+                role="img"
+                aria-label="Linux 单板计算机示意"
+              >
                 <rect class="pcb" x="14" y="16" width="272" height="178" rx="18" />
                 <circle class="hole" cx="36" cy="38" r="6" />
                 <circle class="hole" cx="264" cy="38" r="6" />
@@ -92,7 +101,14 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
                 <circle class="led dim" cx="60" cy="92" r="5" />
                 <path class="trace" d="M92 105 H58 M184 78 H242 M184 131 H242" />
               </svg>
-              <svg v-else key="esp32" class="board" viewBox="0 0 300 210" role="img" aria-label="ESP32 微控制器示意">
+              <svg
+                v-else
+                key="esp32"
+                class="board"
+                viewBox="0 0 300 210"
+                role="img"
+                aria-label="ESP32 微控制器示意"
+              >
                 <g class="pins">
                   <template v-for="i in 10" :key="`t${i}`">
                     <rect :x="34 + (i - 1) * 24" y="34" width="8" height="26" rx="3" />
@@ -112,7 +128,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
           </div>
 
           <div class="modules">
-            <span v-for="m in modules" :key="m" class="module-chip">{{ m }}</span>
+            <span v-for="m in modules" :key="`${active.id}-${m}`" class="module-chip">{{ m }}</span>
           </div>
         </div>
 
@@ -143,7 +159,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
       </div>
 
       <div class="steps">
-        <article v-for="(s, i) in steps" :key="s.no" class="step" v-reveal="i * 110">
+        <article v-for="(s, i) in steps" :key="s.no" class="step" v-reveal="i * 100">
           <span class="step-no">{{ s.no }}</span>
           <h3>{{ s.title }}</h3>
           <p>{{ s.desc }}</p>
@@ -154,31 +170,47 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 </template>
 
 <style scoped>
-.switcher {
-  display: inline-flex;
-  gap: 6px;
-  margin: 0 auto 34px;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow: 0 10px 30px -24px rgba(10, 10, 12, 0.5);
+.deploy-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
 }
 
 .switcher {
+  position: relative;
   display: flex;
-  width: fit-content;
+  width: min(100%, 460px);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: 0 12px 32px -26px rgba(10, 10, 12, 0.5);
+}
+
+.pill {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: calc(50% - 6px);
+  height: calc(100% - 12px);
+  border-radius: 10px;
+  background: var(--ink);
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform 0.35s var(--ease);
 }
 
 .switch-btn {
-  padding: 11px 24px;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 11px 12px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--text-dim);
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
-  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+  transition: color 0.25s var(--ease);
 }
 
 .switch-btn:hover {
@@ -186,19 +218,19 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 }
 
 .switch-btn.active {
-  background: var(--ink);
   color: #fff;
 }
 
 .stage {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  padding: 34px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 34px;
+  padding: 40px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 24px;
   background: var(--paper);
-  box-shadow: 0 30px 60px -50px rgba(10, 10, 12, 0.5);
+  box-shadow: 0 34px 64px -54px rgba(10, 10, 12, 0.55);
+  align-items: center;
 }
 
 .board-col {
@@ -206,7 +238,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .board-wrap {
@@ -337,7 +369,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
   background: var(--paper-soft);
   font-size: 12.5px;
   color: var(--text);
-  animation: chip-pop 0.5s var(--ease) both;
+  animation: chip-pop 0.45s var(--ease) both;
 }
 
 .module-chip:nth-child(2) {
@@ -363,6 +395,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 .detail-col {
   display: flex;
   align-items: center;
+  min-height: 330px;
 }
 
 .detail {
@@ -372,7 +405,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 .detail-tag {
   display: inline-block;
   margin-bottom: 14px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: 999px;
   background: rgba(255, 106, 26, 0.1);
   color: var(--orange-deep);
@@ -389,7 +422,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 
 .detail > p {
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--text-dim);
 }
 
@@ -449,7 +482,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-top: 22px;
 }
@@ -460,12 +493,28 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
+  overflow: hidden;
   transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
 }
 
 .step:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 106, 26, 0.55);
+  border-color: rgba(255, 106, 26, 0.5);
+}
+
+.step:hover::before {
+  transform: scaleX(1);
 }
 
 .step-no {
@@ -485,7 +534,7 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 
 .step p {
   font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.8;
   color: var(--text-dim);
 }
 
@@ -532,7 +581,12 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 @media (max-width: 900px) {
   .stage {
     grid-template-columns: 1fr;
-    padding: 24px;
+    gap: 28px;
+    padding: 26px;
+  }
+
+  .detail-col {
+    min-height: 0;
   }
 
   .steps {
@@ -541,13 +595,26 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 }
 
 @media (max-width: 520px) {
+  .stage {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .detail h3 {
+    font-size: 23px;
+  }
+
+  .badge {
+    right: 0;
+  }
+
   .switcher {
     width: 100%;
-    flex-direction: column;
   }
 
   .switch-btn {
-    width: 100%;
+    font-size: 12.5px;
+    padding: 10px 6px;
   }
 }
 </style>

@@ -33,6 +33,7 @@ const nav = [
 
       <div class="meta">
         <span>© {{ year }} rockrobot3</span>
+        <span class="sep" aria-hidden="true">·</span>
         <span>Apache-2.0</span>
       </div>
     </div>
@@ -50,9 +51,9 @@ const nav = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding-top: 36px;
-  padding-bottom: 36px;
+  gap: 28px;
+  padding-top: 38px;
+  padding-bottom: 38px;
 }
 
 .brand-col {
@@ -91,7 +92,7 @@ const nav = [
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 8px 26px;
   font-size: 14px;
 }
 
@@ -105,15 +106,22 @@ const nav = [
 
 .meta {
   display: flex;
-  gap: 18px;
+  gap: 10px;
   font-size: 13px;
   white-space: nowrap;
+}
+
+.sep {
+  opacity: 0.5;
 }
 
 @media (max-width: 900px) {
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+    gap: 22px;
+    padding-top: 32px;
+    padding-bottom: 32px;
   }
 }
 </style>
