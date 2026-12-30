@@ -33,10 +33,11 @@ npm run build
 
 - `SiteHeader.vue`：固定顶栏，滚动毛玻璃、阅读进度条、导航高亮、移动端菜单。
 - `HeroSection.vue`：极简英雄区，大标题、一句说明、滚动视差与悬浮机器人舞台。
-- `HeroBackdrop.vue`：Canvas 流动光带，随鼠标与滚动变化。
-- `RobotStage.vue`：悬浮机器人脸部（屏幕面罩 + 天线 + 底座光），6 种表情（开心/好奇/聆听/思考/惊喜/眨眼）、视线跟随、点击切换、气泡联动。
-- `CapabilitySection.vue`：六项能力，发丝线分隔的 3×2 极简网格 + 语音波形。
+- `HeroBackdrop.vue`：Canvas 流动光带（暖橙/琥珀/玫红）+ 细微光尘；桌面与移动端分别调参，随鼠标与滚动变化。
+- `RobotStage.vue`：机甲风悬浮机器人头部（六边形面罩、LED 眼组、天线翼、底座光环），6 种科幻表情（点击本体或 6 个指示点切换）、视线跟随、气泡联动。
+- `CapabilitySection.vue`：六项能力，发丝线分隔的 3×2 极简网格 + 语音波形 + 鼠标聚光。
 - `ArchitectureSection.vue`：分层架构蓝图设计图（模块层 / 底座层事件总线 / 承载层 + 启动前校验纵轨），含流动光点与悬浮高亮。
-- `DeploySection.vue`：跨芯片部署，胶囊切换 Linux / ESP32、板卡图示、极简三步骤。
+- `BoardDiagram.vue`：高精度 Linux 单板机与 ESP32 板卡 SVG 设计图（SoC/内存/接口/走线/屏蔽罩/PCB 天线）。
+- `DeploySection.vue`：跨芯片部署，胶囊切换 Linux / ESP32、板卡图示、极简三步骤与「0 行代码改动」徽标。
 - `OpenSource.vue`：单条三段式开源入口条。
 - `SiteFooter.vue`：极简页脚。

@@ -1,23 +1,24 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { vReveal } from '../directives/reveal'
+import BoardDiagram from './BoardDiagram.vue'
 
 const platforms = [
   {
     id: 'linux',
     label: 'Linux 单板计算机',
     tagline: '系统级承载',
-    desc: '承担对话编排与系统能力。',
+    desc: '承担对话编排与系统能力',
     hardware: '树莓派 · RK3566',
   },
   {
     id: 'esp32',
     label: 'ESP32 微控制器',
     tagline: '轻量终端',
-    desc: '承担语音、表情、动作与配网。',
+    desc: '承担语音、表情、动作与配网',
     hardware: 'ESP32-S3',
   },
-]
+] as const
 
 const current = ref(0)
 const active = computed(() => platforms[current.value])
@@ -34,7 +35,7 @@ const steps = [
     <div class="deploy-glow" aria-hidden="true"></div>
     <div class="container">
       <header class="sec-head" v-reveal>
-        <h2 class="sec-title">换一块板，3 天上机。</h2>
+        <h2 class="sec-title">换一块板，3 天上机</h2>
       </header>
 
       <div class="switcher-wrap" v-reveal>
@@ -58,53 +59,14 @@ const steps = [
       <div class="stage glass" v-reveal="100">
         <div class="board-col">
           <transition name="board" mode="out-in">
-            <svg
-              v-if="active.id === 'linux'"
-              key="linux"
-              class="board"
-              viewBox="0 0 300 210"
-              role="img"
-              aria-label="Linux 单板计算机示意"
-            >
-              <rect class="pcb" x="14" y="16" width="272" height="178" rx="18" />
-              <circle class="hole" cx="36" cy="38" r="6" />
-              <circle class="hole" cx="264" cy="38" r="6" />
-              <circle class="hole" cx="36" cy="172" r="6" />
-              <circle class="hole" cx="264" cy="172" r="6" />
-              <rect class="chip" x="92" y="62" width="92" height="86" rx="10" />
-              <text class="chip-text" x="138" y="102">SoC</text>
-              <text class="chip-sub" x="138" y="122">LINUX</text>
-              <rect class="port" x="242" y="58" width="30" height="22" rx="4" />
-              <rect class="port" x="242" y="90" width="30" height="22" rx="4" />
-              <rect class="port" x="242" y="122" width="30" height="34" rx="4" />
-              <circle class="led" cx="60" cy="72" r="5" />
-              <circle class="led dim" cx="60" cy="92" r="5" />
-              <path class="trace" d="M92 105 H58 M184 78 H242 M184 131 H242" />
-            </svg>
-            <svg
-              v-else
-              key="esp32"
-              class="board"
-              viewBox="0 0 300 210"
-              role="img"
-              aria-label="ESP32 微控制器示意"
-            >
-              <g class="pins">
-                <template v-for="i in 10" :key="`t${i}`">
-                  <rect :x="34 + (i - 1) * 24" y="34" width="8" height="26" rx="3" />
-                  <rect :x="34 + (i - 1) * 24" y="150" width="8" height="26" rx="3" />
-                </template>
-              </g>
-              <rect class="pcb" x="22" y="52" width="256" height="106" rx="14" />
-              <rect class="shield" x="118" y="64" width="128" height="82" rx="8" />
-              <text class="chip-text" x="182" y="102">ESP32</text>
-              <text class="chip-sub" x="182" y="122">MCU</text>
-              <path class="antenna" d="M40 82 q14 -16 28 0 q14 16 28 0 q14 -16 28 0" />
-              <circle class="led" cx="58" cy="132" r="5" />
-              <path class="trace" d="M118 105 H100" />
-            </svg>
+            <BoardDiagram :key="active.id" :type="active.id" />
           </transition>
-          <span class="caption">0 行代码改动</span>
+
+          <div class="zero-badge">
+            <span class="zero-num">0</span>
+            <span class="zero-label">行代码改动</span>
+            <span class="zero-pulse" aria-hidden="true"></span>
+          </div>
         </div>
 
         <transition name="detail" mode="out-in">
@@ -209,91 +171,64 @@ const steps = [
   gap: 18px;
 }
 
-.board {
-  display: block;
+.board-col :deep(.board-svg) {
   width: 100%;
-  max-width: 320px;
+  max-width: 348px;
   height: auto;
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
 }
 
-.pcb {
-  fill: #16161c;
-  stroke: rgba(255, 255, 255, 0.14);
-  stroke-width: 1.5;
+.zero-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px 7px 8px;
+  border: 1px solid rgba(255, 106, 26, 0.34);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 106, 26, 0.14), rgba(255, 255, 255, 0.03));
+  overflow: hidden;
+  backdrop-filter: blur(8px);
 }
 
-.hole {
-  fill: #0a0a0d;
-}
-
-.chip {
-  fill: #22222a;
-  stroke: rgba(255, 106, 26, 0.62);
-  stroke-width: 1.4;
-}
-
-.shield {
-  fill: #24242c;
-  stroke: rgba(255, 255, 255, 0.2);
-  stroke-width: 1.2;
-}
-
-.chip-text {
-  fill: #fff;
-  font-size: 17px;
+.zero-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff7a2e, #ff5a05);
+  color: #180b03;
+  font-family: var(--mono);
+  font-size: 14px;
   font-weight: 700;
-  text-anchor: middle;
-  letter-spacing: 1px;
+  box-shadow: 0 6px 16px -8px rgba(255, 106, 26, 1);
 }
 
-.chip-sub {
-  fill: var(--orange);
-  font-size: 9.5px;
+.zero-label {
+  font-size: 12.5px;
   font-weight: 600;
-  text-anchor: middle;
-  letter-spacing: 2px;
+  letter-spacing: 0.08em;
+  color: #f0d9c9;
 }
 
-.port {
-  fill: #2b2b34;
-  stroke: rgba(255, 255, 255, 0.18);
-  stroke-width: 1;
+.zero-pulse {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(255, 106, 26, 0.9);
+  animation: zero-pulse 2.4s ease-in-out infinite;
 }
 
-.pins rect {
-  fill: #b9b5c0;
-}
-
-.antenna {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.35);
-  stroke-width: 1.6;
-}
-
-.led {
-  fill: var(--orange);
-  animation: led 2.4s ease-in-out infinite;
-}
-
-.led.dim {
-  opacity: 0.35;
-  animation-delay: 0.6s;
-}
-
-.trace {
-  fill: none;
-  stroke: rgba(255, 106, 26, 0.5);
-  stroke-width: 1.6;
-  stroke-dasharray: 5 5;
-  animation: dash 3s linear infinite;
-}
-
-.caption {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--orange-bright);
+.zero-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 190, 140, 0.18) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: badge-sweep 4.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .board-enter-active,
@@ -390,20 +325,25 @@ const steps = [
   color: #fff;
 }
 
-@keyframes led {
+@keyframes zero-pulse {
   0%,
   100% {
-    opacity: 1;
+    opacity: 0.4;
   }
 
   50% {
-    opacity: 0.4;
+    opacity: 1;
   }
 }
 
-@keyframes dash {
-  to {
-    stroke-dashoffset: -20;
+@keyframes badge-sweep {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
   }
 }
 

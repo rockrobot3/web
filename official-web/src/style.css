@@ -9,7 +9,8 @@
   --orange: #ff6a1a;
   --orange-bright: #ff9d5c;
   --radius: 22px;
-  --sans: system-ui, -apple-system, 'PingFang SC', 'Segoe UI', Roboto, 'Microsoft YaHei', sans-serif;
+  --sans: 'HarmonyOS Sans SC', 'MiSans', system-ui, -apple-system, 'PingFang SC', 'Segoe UI', Roboto,
+    'Microsoft YaHei', sans-serif;
   --mono: ui-monospace, 'SF Mono', Consolas, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
@@ -100,8 +101,8 @@ button {
 .sec-title {
   margin: 0;
   font-size: clamp(27px, 3.4vw, 46px);
-  line-height: 1.14;
-  letter-spacing: -0.035em;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
   font-weight: 800;
 }
 

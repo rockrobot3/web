@@ -43,7 +43,7 @@ onBeforeUnmount(() => {
         <span class="grad-text">跨越芯片边界</span>
       </h1>
 
-      <p class="lede" v-reveal="100">换芯片不改代码，<strong>3 天</strong>完成部署。</p>
+      <p class="lede" v-reveal="100">换芯片不改代码，<strong>3 天</strong>完成部署</p>
 
       <div class="hero-stage" v-reveal="180">
         <div class="stage-glow" aria-hidden="true"></div>
@@ -90,8 +90,8 @@ onBeforeUnmount(() => {
 h1 {
   margin: 0 0 18px;
   font-size: clamp(34px, 4.8vw, 60px);
-  line-height: 1.1;
-  letter-spacing: -0.045em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   font-weight: 800;
   transform: translateY(calc(var(--sy, 0px) * -0.04));
   transition: transform 0.1s linear;
@@ -148,7 +148,6 @@ h1 {
   display: flex;
   justify-content: center;
   width: 100%;
-  mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
 }
 
 @keyframes glow {

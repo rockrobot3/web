@@ -2,24 +2,31 @@
 import { vReveal } from '../directives/reveal'
 
 const cards = [
-  { title: '语音对话', desc: '听见、理解、表达、行动。', icon: 'mic', wave: true },
-  { title: '表情交互', desc: '屏幕表情与语音播报。', icon: 'face' },
-  { title: '运动控制', desc: '云台动作，本地响应。', icon: 'motion' },
-  { title: '电源管理', desc: '电量与充电，本机保护。', icon: 'power' },
-  { title: '开机自校验', desc: '配置有误，拒绝启动。', icon: 'shield' },
-  { title: '固件自更新', desc: '双分区升级，失败回滚。', icon: 'update' },
+  { title: '语音对话', desc: '听见、理解、表达、行动', icon: 'mic', wave: true },
+  { title: '表情交互', desc: '屏幕表情与语音播报', icon: 'face' },
+  { title: '运动控制', desc: '云台动作，本地响应', icon: 'motion' },
+  { title: '电源管理', desc: '电量与充电，本机保护', icon: 'power' },
+  { title: '开机自校验', desc: '配置有误，拒绝启动', icon: 'shield' },
+  { title: '固件自更新', desc: '双分区升级，失败回滚', icon: 'update' },
 ]
+
+function onCellMove(event: MouseEvent) {
+  const el = event.currentTarget as HTMLElement
+  const rect = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+  el.style.setProperty('--my', `${event.clientY - rect.top}px`)
+}
 </script>
 
 <template>
   <section id="capabilities" class="section">
     <div class="container">
       <header class="sec-head" v-reveal>
-        <h2 class="sec-title">一台完整的机器人。</h2>
+        <h2 class="sec-title">一台完整的机器人</h2>
       </header>
 
       <div class="grid" v-reveal="80">
-        <article v-for="card in cards" :key="card.title" class="cell">
+        <article v-for="card in cards" :key="card.title" class="cell" @mousemove="onCellMove">
           <span class="icon" aria-hidden="true">
             <svg v-if="card.icon === 'mic'" viewBox="0 0 24 24">
               <rect x="9" y="3" width="6" height="11" rx="3" />
@@ -100,7 +107,11 @@ const cards = [
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(360px circle at 20% 0%, rgba(255, 106, 26, 0.12), transparent 70%);
+  background: radial-gradient(
+    300px circle at var(--mx, 30%) var(--my, 0%),
+    rgba(255, 106, 26, 0.13),
+    transparent 70%
+  );
   opacity: 0;
   transition: opacity 0.35s var(--ease);
   pointer-events: none;

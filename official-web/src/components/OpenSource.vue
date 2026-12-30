@@ -17,7 +17,7 @@ const links = [
     <div class="open-glow" aria-hidden="true"></div>
     <div class="container">
       <header class="sec-head" v-reveal>
-        <h2 class="sec-title">开源，从第一天开始。</h2>
+        <h2 class="sec-title">开源，从第一天开始</h2>
       </header>
 
       <div class="links glass" v-reveal="80">
