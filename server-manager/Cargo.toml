@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# 服务器管理台工作区：更新服务器的制品入库、渠道发布、索引签名与状态巡检。
+[workspace]
+resolver = "2"
+members = ["crates/manager-api"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+axum = { version = "0.8", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "io-util"] }
+
+[profile.release]
+overflow-checks = true

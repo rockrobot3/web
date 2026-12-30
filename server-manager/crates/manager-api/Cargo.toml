@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# manager-api：服务器管理台后端 API。
+[package]
+name = "manager-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axum = { workspace = true }
+serde = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
