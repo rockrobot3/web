@@ -2,7 +2,6 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import SiteHeader from './components/SiteHeader.vue'
 import HeroSection from './components/HeroSection.vue'
-import TickerBand from './components/TickerBand.vue'
 import CapabilitySection from './components/CapabilitySection.vue'
 import ArchitectureSection from './components/ArchitectureSection.vue'
 import DeploySection from './components/DeploySection.vue'
@@ -29,7 +28,6 @@ onBeforeUnmount(() => {
   <SiteHeader />
   <main>
     <HeroSection />
-    <TickerBand />
     <CapabilitySection />
     <ArchitectureSection />
     <DeploySection />

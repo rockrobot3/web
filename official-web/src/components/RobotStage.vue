@@ -74,9 +74,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="robot-stage">
-    <transition name="bubble" mode="out-in">
-      <div :key="current.id" class="bubble" role="status">{{ current.bubble }}</div>
-    </transition>
+    <div class="bubble-row">
+      <transition name="bubble" mode="out-in">
+        <div :key="current.id" class="bubble" role="status">{{ current.bubble }}</div>
+      </transition>
+    </div>
 
     <div ref="robotRef" class="robot-frame">
       <button
@@ -282,7 +284,6 @@ onBeforeUnmount(() => {
         {{ m.label }}
       </button>
     </div>
-    <p class="hint">点击机器人或表情切换 · 它会看着你</p>
   </div>
 </template>
 
@@ -297,11 +298,17 @@ onBeforeUnmount(() => {
   margin: 0 auto;
 }
 
+.bubble-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+}
+
 .bubble {
   position: relative;
-  z-index: 3;
-  margin-bottom: 6px;
-  padding: 10px 18px;
+  padding: 9px 18px;
   border: 1px solid rgba(255, 106, 26, 0.45);
   border-radius: 14px 14px 14px 4px;
   background: rgba(22, 22, 27, 0.92);
@@ -343,7 +350,7 @@ onBeforeUnmount(() => {
 
 .robot-frame {
   width: 100%;
-  max-width: 420px;
+  max-width: 380px;
 }
 
 .robot-btn {
@@ -646,7 +653,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 20px;
 }
 
 .mood-btn {
@@ -675,14 +682,6 @@ onBeforeUnmount(() => {
   border-color: var(--orange);
   color: #170b03;
   font-weight: 700;
-}
-
-.hint {
-  margin-top: 14px;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.32);
-  text-align: center;
 }
 
 @keyframes float {
