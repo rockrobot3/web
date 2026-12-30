@@ -57,12 +57,11 @@ onBeforeUnmount(() => {
               <stop offset="100%" stop-color="#f05705" />
             </linearGradient>
           </defs>
-          <rect x="4" y="6.4" width="24" height="21.6" rx="9.4" fill="url(#brand-shell)" />
-          <rect x="9" y="11.4" width="14" height="11.4" rx="5.7" fill="#0b0b10" />
-          <rect x="12" y="14.2" width="3.6" height="5.4" rx="1.8" fill="#ffe0c7" />
-          <rect x="16.4" y="14.2" width="3.6" height="5.4" rx="1.8" fill="#ffe0c7" />
-          <path d="M16 6.4 V3.4" stroke="#ffb27a" stroke-width="1.8" stroke-linecap="round" fill="none" />
-          <circle cx="16" cy="2.6" r="1.7" fill="#ffe0c7" />
+          <rect x="4" y="6" width="24" height="18.6" rx="5.4" fill="url(#brand-shell)" />
+          <rect x="7.6" y="9.4" width="16.8" height="11.8" rx="3.8" fill="#0b0b10" />
+          <rect x="11" y="12.2" width="3.4" height="6" rx="1.7" fill="#ffe0c7" />
+          <rect x="17.6" y="12.2" width="3.4" height="6" rx="1.7" fill="#ffe0c7" />
+          <rect x="11.4" y="26" width="9.2" height="2" rx="1" fill="url(#brand-shell)" />
         </svg>
         <span class="brand-name">洛克三号</span>
       </a>

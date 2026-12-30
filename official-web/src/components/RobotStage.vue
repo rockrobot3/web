@@ -49,13 +49,13 @@ function onPointerMove(event: PointerEvent) {
 }
 
 const eyeStyle = computed(() => ({
-  transform: `translate(${pointer.x * 5}px, ${pointer.y * 3.5}px)`,
+  transform: `translate(${pointer.x * 6}px, ${pointer.y * 4}px)`,
 }))
 
 const headStyle = computed(() => {
-  const tilt = current.value.id === 'curious' ? -4 : current.value.id === 'thinking' ? 3 : 0
+  const tilt = current.value.id === 'curious' ? -2.4 : current.value.id === 'thinking' ? 2.2 : 0
   return {
-    transform: `translate(${pointer.x * 2.4}px, ${pointer.y * 1.6}px) rotate(${pointer.x * 2.2 + tilt}deg)`,
+    transform: `translate(${pointer.x * 2.4}px, ${pointer.y * 1.6}px) rotate(${pointer.x * 2 + tilt}deg)`,
   }
 })
 
@@ -89,64 +89,82 @@ onBeforeUnmount(() => {
         <svg
           class="robot-svg"
           :class="`mood-${current.id}`"
-          viewBox="40 20 320 336"
+          viewBox="20 26 360 334"
           role="img"
           aria-label="洛克三号机器人"
         >
           <defs>
             <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ff8a3f" stop-opacity="0.3" />
-              <stop offset="55%" stop-color="#ff6a1a" stop-opacity="0.07" />
+              <stop offset="0%" stop-color="#ff8a3f" stop-opacity="0.24" />
+              <stop offset="55%" stop-color="#ff6a1a" stop-opacity="0.06" />
               <stop offset="100%" stop-color="#ff6a1a" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="shell" x1="0.15" y1="0.05" x2="0.85" y2="1">
-              <stop offset="0%" stop-color="#ffc99c" />
-              <stop offset="34%" stop-color="#ff9a52" />
-              <stop offset="72%" stop-color="#ff7a2e" />
-              <stop offset="100%" stop-color="#f05705" />
+            <linearGradient id="tv-shell" x1="0.12" y1="0" x2="0.88" y2="1">
+              <stop offset="0%" stop-color="#343947" />
+              <stop offset="38%" stop-color="#1e222b" />
+              <stop offset="100%" stop-color="#0d0f14" />
             </linearGradient>
-            <radialGradient id="visor" cx="50%" cy="28%" r="82%">
-              <stop offset="0%" stop-color="#181820" />
-              <stop offset="58%" stop-color="#0b0b10" />
-              <stop offset="100%" stop-color="#040406" />
+            <linearGradient id="tv-metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#333846" />
+              <stop offset="100%" stop-color="#14171e" />
+            </linearGradient>
+            <radialGradient id="tv-screen" cx="50%" cy="30%" r="82%">
+              <stop offset="0%" stop-color="#14151c" />
+              <stop offset="58%" stop-color="#08090c" />
+              <stop offset="100%" stop-color="#030304" />
             </radialGradient>
             <linearGradient id="eye-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fff7ea" />
-              <stop offset="45%" stop-color="#ffd9b4" />
-              <stop offset="100%" stop-color="#ff9a52" />
+              <stop offset="0%" stop-color="#fff8ee" />
+              <stop offset="46%" stop-color="#ffd6ae" />
+              <stop offset="100%" stop-color="#ff9448" />
+            </linearGradient>
+            <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff" stop-opacity="0.09" />
+              <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="scan-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff9a52" stop-opacity="0" />
+              <stop offset="50%" stop-color="#ff9a52" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#ff9a52" stop-opacity="0" />
             </linearGradient>
             <radialGradient id="base-grad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ff8a3f" stop-opacity="0.32" />
-              <stop offset="60%" stop-color="#ff6a1a" stop-opacity="0.09" />
+              <stop offset="0%" stop-color="#ff8a3f" stop-opacity="0.28" />
+              <stop offset="60%" stop-color="#ff6a1a" stop-opacity="0.08" />
               <stop offset="100%" stop-color="#ff6a1a" stop-opacity="0" />
             </radialGradient>
+            <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="1" fill="rgba(255,255,255,0.035)" />
+            </pattern>
+            <clipPath id="tv-clip">
+              <rect x="82" y="86" width="236" height="142" rx="16" />
+            </clipPath>
           </defs>
 
-          <circle class="halo" cx="200" cy="190" r="160" fill="url(#halo)" />
+          <circle class="halo" cx="200" cy="178" r="168" fill="url(#halo)" />
 
           <!-- 聆听声波 -->
           <g v-if="current.id === 'listening'" class="waves">
-            <path d="M60 182 q-11 15 0 30" />
-            <path d="M44 170 q-17 27 0 54" />
-            <path d="M340 182 q11 15 0 30" />
-            <path d="M356 170 q17 27 0 54" />
+            <path d="M46 162 q-10 16 0 32" />
+            <path d="M30 150 q-16 28 0 56" />
+            <path d="M354 162 q10 16 0 32" />
+            <path d="M370 150 q16 28 0 56" />
           </g>
 
-          <!-- 思考气泡 -->
+          <!-- 思考指示点 -->
           <g v-if="current.id === 'thinking'" class="think-dots" aria-hidden="true">
-            <circle cx="308" cy="86" r="3.4" />
-            <circle cx="324" cy="68" r="5.2" />
-            <circle cx="344" cy="46" r="8" />
+            <circle cx="322" cy="78" r="3.2" />
+            <circle cx="338" cy="60" r="5" />
+            <circle cx="358" cy="38" r="7.6" />
           </g>
 
           <!-- 惊喜星芒 -->
           <g v-if="current.id === 'excited'" class="sparkles" aria-hidden="true">
             <path
               v-for="(pos, i) in [
-                { x: 64, y: 118, s: 1 },
-                { x: 340, y: 112, s: 0.8 },
-                { x: 58, y: 268, s: 0.7 },
-                { x: 344, y: 276, s: 0.9 },
+                { x: 50, y: 92, s: 1 },
+                { x: 350, y: 104, s: 0.8 },
+                { x: 46, y: 250, s: 0.7 },
+                { x: 354, y: 256, s: 0.9 },
               ]"
               :key="i"
               :transform="`translate(${pos.x} ${pos.y}) scale(${pos.s})`"
@@ -156,109 +174,117 @@ onBeforeUnmount(() => {
           </g>
 
           <g class="robot-body">
-            <!-- 天线 -->
-            <g class="antenna">
-              <path class="antenna-stem" d="M200 98 Q200 76 207 64" />
-              <circle class="antenna-tip" cx="208" cy="56" r="8" />
-              <circle class="antenna-ring" cx="208" cy="56" r="15" />
-            </g>
-
-            <!-- 耳侧圆润装甲 -->
-            <rect class="ear" x="66" y="150" width="22" height="66" rx="11" />
-            <rect class="ear" x="312" y="150" width="22" height="66" rx="11" />
-            <circle class="ear-dot" cx="77" cy="170" r="3.2" />
-            <circle class="ear-dot" cx="323" cy="170" r="3.2" />
-
-            <!-- 头部 -->
+            <!-- 电视主体 -->
             <g class="head-group" :style="headStyle">
-              <rect class="shell" x="84" y="94" width="232" height="188" rx="92" />
-              <path class="shell-gloss" d="M128 124 Q200 102 272 124" />
-              <rect class="visor" x="112" y="134" width="176" height="116" rx="56" />
-              <path class="visor-glint" d="M138 158 Q172 142 216 144" />
+              <path
+                class="shell"
+                d="M86 62 H314 L340 88 V230 L316 254 H84 L60 230 V88 Z"
+              />
+              <path class="bevel" d="M88 70 H312 L334 92 V226 L312 248 H88 L66 226 V92 Z" />
+              <path class="shell-gloss" d="M88 86 L106 66 H294 L312 86" />
 
-              <!-- 眼组 -->
+              <rect class="screen" x="82" y="86" width="236" height="142" rx="16" />
+
+              <g clip-path="url(#tv-clip)" aria-hidden="true">
+                <rect x="82" y="86" width="236" height="142" fill="url(#scanlines)" />
+                <path class="screen-gloss" d="M82 86 H196 L118 228 H82 Z" fill="url(#gloss)" />
+                <rect class="scan" x="82" y="76" width="236" height="22" fill="url(#scan-grad)" />
+              </g>
+
+              <!-- 屏幕边缘装饰 -->
+              <path class="hud-corner" d="M96 108 V98 H106" />
+              <path class="hud-corner" d="M304 108 V98 H294" />
+              <path class="hud-corner" d="M96 206 V216 H106" />
+              <path class="hud-corner" d="M304 206 V216 H294" />
+
+              <!-- 双眼神 -->
               <g class="eyes" :style="eyeStyle">
                 <template v-if="current.id === 'happy'">
-                  <path class="eye-arc" d="M148 200 Q164 178 180 200" />
-                  <path class="eye-arc" d="M220 200 Q236 178 252 200" />
+                  <path class="eye-arc" d="M140 164 Q159 138 178 164" />
+                  <path class="eye-arc" d="M222 164 Q241 138 260 164" />
                 </template>
 
                 <template v-else-if="current.id === 'curious'">
                   <g class="eye-blink">
-                    <rect class="eye-pill" x="148" y="172" width="28" height="38" rx="14" />
-                    <circle class="eye-shine" cx="158" cy="183" r="4.6" />
+                    <rect class="eye-pill" x="140" y="132" width="36" height="48" rx="15" />
+                    <circle class="eye-shine" cx="152" cy="146" r="5.4" />
                   </g>
                   <g class="eye-blink" style="animation-delay: 0.06s">
-                    <rect class="eye-pill small" x="228" y="180" width="18" height="24" rx="9" />
-                    <circle class="eye-shine small" cx="235" cy="187" r="3" />
+                    <rect class="eye-pill small" x="230" y="144" width="22" height="30" rx="11" />
+                    <circle class="eye-shine small" cx="238" cy="153" r="3.4" />
                   </g>
                 </template>
 
                 <template v-else-if="current.id === 'listening'">
                   <g class="eye-blink">
-                    <rect class="eye-pill" x="150" y="172" width="26" height="36" rx="13" />
-                    <circle class="eye-shine" cx="159" cy="183" r="4.4" />
+                    <rect class="eye-pill" x="144" y="136" width="30" height="42" rx="14" />
+                    <circle class="eye-shine" cx="155" cy="149" r="4.8" />
                   </g>
                   <g class="eye-blink" style="animation-delay: 0.06s">
-                    <rect class="eye-pill" x="224" y="172" width="26" height="36" rx="13" />
-                    <circle class="eye-shine" cx="233" cy="183" r="4.4" />
+                    <rect class="eye-pill" x="226" y="136" width="30" height="42" rx="14" />
+                    <circle class="eye-shine" cx="237" cy="149" r="4.8" />
+                  </g>
+                  <g class="eq" aria-hidden="true">
+                    <rect x="100" y="146" width="3.4" height="24" rx="1.7" />
+                    <rect x="108" y="140" width="3.4" height="36" rx="1.7" />
+                    <rect x="116" y="148" width="3.4" height="20" rx="1.7" />
+                    <rect x="288" y="148" width="3.4" height="20" rx="1.7" />
+                    <rect x="296" y="140" width="3.4" height="36" rx="1.7" />
+                    <rect x="304" y="146" width="3.4" height="24" rx="1.7" />
                   </g>
                 </template>
 
                 <template v-else-if="current.id === 'thinking'">
                   <g class="eye-blink">
-                    <rect class="eye-pill small" x="152" y="178" width="22" height="28" rx="11" />
-                    <circle class="eye-shine small" cx="164" cy="187" r="3.6" />
+                    <rect class="eye-pill small" x="144" y="142" width="30" height="30" rx="13" />
+                    <circle class="eye-shine small" cx="162" cy="152" r="3.8" />
                   </g>
                   <g class="eye-blink" style="animation-delay: 0.06s">
-                    <rect class="eye-pill small" x="226" y="178" width="22" height="28" rx="11" />
-                    <circle class="eye-shine small" cx="238" cy="187" r="3.6" />
+                    <rect class="eye-pill small" x="226" y="142" width="30" height="30" rx="13" />
+                    <circle class="eye-shine small" cx="244" cy="152" r="3.8" />
                   </g>
                 </template>
 
                 <template v-else-if="current.id === 'excited'">
                   <g class="eye-blink">
-                    <rect class="eye-pill big" x="146" y="168" width="32" height="44" rx="16" />
-                    <path class="eye-star" d="M162 178 L164.6 185.4 L172 188 L164.6 190.6 L162 198 L159.4 190.6 L152 188 L159.4 185.4 Z" />
+                    <rect class="eye-pill big" x="136" y="128" width="40" height="54" rx="17" />
+                    <path class="eye-star" d="M156 142 L159.2 151.8 L169 155 L159.2 158.2 L156 168 L152.8 158.2 L143 155 L152.8 151.8 Z" />
                   </g>
                   <g class="eye-blink" style="animation-delay: 0.06s">
-                    <rect class="eye-pill big" x="222" y="168" width="32" height="44" rx="16" />
-                    <path class="eye-star" d="M238 178 L240.6 185.4 L248 188 L240.6 190.6 L238 198 L235.4 190.6 L228 188 L235.4 185.4 Z" />
+                    <rect class="eye-pill big" x="224" y="128" width="40" height="54" rx="17" />
+                    <path class="eye-star" d="M244 142 L247.2 151.8 L257 155 L247.2 158.2 L244 168 L240.8 158.2 L231 155 L240.8 151.8 Z" />
                   </g>
                 </template>
 
                 <template v-else>
-                  <path class="eye-arc" d="M148 200 Q164 178 180 200" />
+                  <path class="eye-arc" d="M140 164 Q159 138 178 164" />
                   <g class="eye-blink">
-                    <rect class="eye-pill" x="222" y="172" width="26" height="36" rx="13" />
-                    <circle class="eye-shine" cx="231" cy="183" r="4.4" />
+                    <rect class="eye-pill" x="226" y="136" width="30" height="42" rx="14" />
+                    <circle class="eye-shine" cx="237" cy="149" r="4.8" />
                   </g>
                 </template>
               </g>
 
-              <!-- 柔和嘴巴 -->
-              <template v-if="current.id === 'excited'">
-                <path class="mouth-open" d="M188 216 Q200 236 212 216 Q200 221 188 216 Z" />
-              </template>
-              <template v-else-if="current.id === 'curious'">
-                <circle class="mouth-o" cx="200" cy="222" r="4.6" />
-              </template>
-              <template v-else-if="current.id === 'thinking'">
-                <path class="mouth" d="M189 223 q5 -5 11 0 q6 5 11 0" />
-              </template>
-              <template v-else>
-                <path class="mouth" d="M189 221 Q200 230 211 221" />
-              </template>
+              <!-- 底边细节 -->
+              <text class="tv-mark" x="92" y="243">ROCKROBOT 3</text>
+              <rect class="tv-accent" x="152" y="239" width="96" height="2.4" rx="1.2" />
+              <circle class="tv-led" cx="310" cy="240" r="2.8" />
+            </g>
+
+            <!-- 底座 -->
+            <g class="stand" aria-hidden="true">
+              <path class="stand-neck" d="M182 254 H218 L226 288 H174 Z" />
+              <rect class="stand-base" x="142" y="288" width="116" height="12" rx="6" />
+              <rect class="stand-accent" x="176" y="292.4" width="48" height="2.6" rx="1.3" />
             </g>
           </g>
 
           <!-- 悬浮底座光 -->
           <g class="base" aria-hidden="true">
-            <ellipse class="base-glow" cx="200" cy="334" rx="108" ry="22" fill="url(#base-grad)" />
-            <ellipse class="base-ring" cx="200" cy="334" rx="62" ry="9" />
-            <ellipse class="base-ring outer" cx="200" cy="334" rx="92" ry="14" />
-            <circle class="base-node" cx="112" cy="334" r="2.4" />
-            <circle class="base-node" cx="288" cy="334" r="2.4" />
+            <ellipse class="base-glow" cx="200" cy="316" rx="106" ry="20" fill="url(#base-grad)" />
+            <ellipse class="base-ring" cx="200" cy="316" rx="64" ry="8" />
+            <circle class="base-node" cx="116" cy="316" r="2.2" />
+            <circle class="base-node" cx="284" cy="316" r="2.2" />
           </g>
         </svg>
       </button>
@@ -325,7 +351,7 @@ onBeforeUnmount(() => {
 .robot-frame {
   width: 100%;
   max-width: clamp(250px, 44vh, 400px);
-  mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 92%, transparent 100%);
 }
 
 .robot-btn {
@@ -347,45 +373,11 @@ onBeforeUnmount(() => {
 
 .halo {
   animation: halo-pulse 5.5s ease-in-out infinite;
-  transform-origin: 200px 190px;
+  transform-origin: 200px 178px;
 }
 
 .robot-body {
   animation: float 6.4s ease-in-out infinite;
-}
-
-.antenna-stem {
-  fill: none;
-  stroke: #ffb27a;
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-
-.antenna-tip {
-  fill: #ffe4cd;
-  filter: drop-shadow(0 0 10px rgba(255, 138, 63, 0.95));
-  transform-origin: 208px 56px;
-  animation: tip-pulse 2.8s ease-in-out infinite;
-}
-
-.antenna-ring {
-  fill: none;
-  stroke: rgba(255, 138, 63, 0.55);
-  stroke-width: 1.3;
-  transform-origin: 208px 56px;
-  animation: ring-ping 2.8s ease-out infinite;
-}
-
-.ear {
-  fill: #1b1b23;
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 1.4;
-}
-
-.ear-dot {
-  fill: var(--orange);
-  filter: drop-shadow(0 0 5px rgba(255, 106, 26, 0.9));
-  animation: node-pulse 2.6s ease-in-out infinite;
 }
 
 .head-group {
@@ -394,31 +386,45 @@ onBeforeUnmount(() => {
 }
 
 .shell {
-  fill: url(#shell);
-  stroke: rgba(255, 255, 255, 0.36);
-  stroke-width: 1.6;
-  filter: drop-shadow(0 20px 42px rgba(255, 106, 26, 0.22))
-    drop-shadow(0 24px 44px rgba(0, 0, 0, 0.45));
+  fill: url(#tv-shell);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 22px 44px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 26px rgba(255, 106, 26, 0.12));
+}
+
+.bevel {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.075);
+  stroke-width: 1.2;
 }
 
 .shell-gloss {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.36);
-  stroke-width: 3;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.6;
   stroke-linecap: round;
 }
 
-.visor {
-  fill: url(#visor);
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-width: 1.4;
+.screen {
+  fill: url(#tv-screen);
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1.2;
 }
 
-.visor-glint {
+.screen-gloss {
+  opacity: 0.9;
+}
+
+.scan {
+  animation: scan 5s linear infinite;
+}
+
+.hud-corner {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.09);
-  stroke-width: 4;
-  stroke-linecap: round;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.4;
 }
 
 .eyes {
@@ -427,7 +433,7 @@ onBeforeUnmount(() => {
 
 .eye-pill {
   fill: url(#eye-grad);
-  filter: drop-shadow(0 0 12px rgba(255, 190, 140, 0.65));
+  filter: drop-shadow(0 0 12px rgba(255, 190, 140, 0.6));
 }
 
 .eye-pill.small {
@@ -443,17 +449,17 @@ onBeforeUnmount(() => {
 }
 
 .eye-shine.small {
-  opacity: 0.86;
+  opacity: 0.85;
 }
 
 .eye-star {
-  fill: #fff4e6;
+  fill: #fff6ea;
 }
 
 .eye-arc {
   fill: none;
   stroke: url(#eye-grad);
-  stroke-width: 8;
+  stroke-width: 9;
   stroke-linecap: round;
   filter: drop-shadow(0 0 10px rgba(255, 190, 140, 0.7));
 }
@@ -464,25 +470,56 @@ onBeforeUnmount(() => {
   animation: blink 5.6s infinite;
 }
 
-.mouth {
-  fill: none;
-  stroke: #ffe0c7;
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
-.mouth-o {
-  fill: none;
-  stroke: #ffe0c7;
-  stroke-width: 4;
-}
-
-.mouth-open {
-  fill: #ffe0c7;
-  filter: drop-shadow(0 0 8px rgba(255, 190, 140, 0.6));
+.eq rect {
+  fill: rgba(255, 176, 115, 0.8);
   transform-origin: center;
   transform-box: fill-box;
-  animation: mouth-bounce 0.9s ease-in-out infinite alternate;
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+
+.eq rect:nth-child(2n) {
+  animation-delay: 0.2s;
+}
+
+.eq rect:nth-child(3n) {
+  animation-delay: 0.4s;
+}
+
+.tv-mark {
+  fill: rgba(255, 255, 255, 0.34);
+  font-family: var(--mono);
+  font-size: 7.6px;
+  letter-spacing: 0.16em;
+}
+
+.tv-accent {
+  fill: rgba(255, 122, 46, 0.62);
+}
+
+.tv-led {
+  fill: var(--orange);
+  filter: drop-shadow(0 0 7px rgba(255, 106, 26, 0.9));
+  animation: led-pulse 2.4s ease-in-out infinite;
+}
+
+.mood-excited .tv-led {
+  animation-duration: 0.8s;
+}
+
+.stand-neck {
+  fill: url(#tv-metal);
+  stroke: rgba(255, 255, 255, 0.13);
+  stroke-width: 1.2;
+}
+
+.stand-base {
+  fill: url(#tv-metal);
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1.2;
+}
+
+.stand-accent {
+  fill: rgba(255, 122, 46, 0.68);
 }
 
 .mood-listening .robot-body {
@@ -497,8 +534,8 @@ onBeforeUnmount(() => {
   animation: bounce 0.72s ease-in-out infinite;
 }
 
-.mood-excited .antenna-tip {
-  animation-duration: 1s;
+.mood-wink .tv-mark {
+  opacity: 0.7;
 }
 
 .waves path {
@@ -517,7 +554,7 @@ onBeforeUnmount(() => {
 
 .think-dots circle {
   fill: #ffb27a;
-  opacity: 0.25;
+  opacity: 0.22;
   animation: dot-think 1.4s ease-in-out infinite;
 }
 
@@ -539,21 +576,19 @@ onBeforeUnmount(() => {
 
 .base-glow {
   animation: base-pulse 4s ease-in-out infinite;
-  transform-origin: 200px 334px;
+  transform-origin: 200px 316px;
 }
 
 .base-ring {
   fill: none;
-  stroke: rgba(255, 138, 63, 0.38);
-  stroke-width: 1.4;
-  transform-origin: 200px 334px;
+  stroke: rgba(255, 138, 63, 0.32);
+  stroke-width: 1.3;
+  transform-origin: 200px 316px;
   animation: base-ring 4s ease-in-out infinite;
 }
 
 .base-ring.outer {
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-dasharray: 4 9;
-  animation-delay: -1.4s;
+  stroke: rgba(255, 255, 255, 0.1);
 }
 
 .base-node {
@@ -600,7 +635,7 @@ onBeforeUnmount(() => {
   }
 
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-6px);
   }
 }
 
@@ -611,7 +646,7 @@ onBeforeUnmount(() => {
   }
 
   45% {
-    transform: translateY(-11px) scale(1.012, 0.988);
+    transform: translateY(-10px) scale(1.012, 0.988);
   }
 
   65% {
@@ -628,33 +663,7 @@ onBeforeUnmount(() => {
 
   50% {
     opacity: 1;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes tip-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.65;
-    transform: scale(0.86);
-  }
-}
-
-@keyframes ring-ping {
-  0% {
-    opacity: 0.6;
-    transform: scale(0.6);
-  }
-
-  80%,
-  100% {
-    opacity: 0;
-    transform: scale(1.45);
+    transform: scale(1.04);
   }
 }
 
@@ -670,9 +679,34 @@ onBeforeUnmount(() => {
   }
 }
 
-@keyframes mouth-bounce {
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(150px);
+  }
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.45);
+  }
+
   to {
-    transform: scaleY(1.15);
+    transform: scaleY(1);
+  }
+}
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
   }
 }
 
@@ -721,13 +755,13 @@ onBeforeUnmount(() => {
 @keyframes base-pulse {
   0%,
   100% {
-    opacity: 0.72;
+    opacity: 0.7;
     transform: scale(1);
   }
 
   50% {
     opacity: 1;
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
@@ -735,12 +769,12 @@ onBeforeUnmount(() => {
   0%,
   100% {
     opacity: 0.45;
-    transform: scale(0.94);
+    transform: scale(0.95);
   }
 
   50% {
-    opacity: 0.9;
-    transform: scale(1.04);
+    opacity: 0.85;
+    transform: scale(1.03);
   }
 }
 
