@@ -35,6 +35,8 @@ onBeforeUnmount(() => {
   </main>
   <SiteFooter />
 
+  <div class="grain" aria-hidden="true"></div>
+
   <transition name="top">
     <a v-if="showTop" class="back-top" href="#top" aria-label="回到顶部">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -45,6 +47,15 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 .back-top {
   position: fixed;
   right: 24px;
@@ -55,16 +66,19 @@ onBeforeUnmount(() => {
   justify-content: center;
   width: 46px;
   height: 46px;
+  border: 1px solid rgba(255, 106, 26, 0.5);
   border-radius: 50%;
-  background: var(--orange);
-  color: #170b03;
-  box-shadow: 0 14px 30px -14px rgba(255, 106, 26, 0.9);
+  background: rgba(20, 16, 14, 0.7);
+  backdrop-filter: blur(10px);
+  color: var(--orange-bright);
+  box-shadow: 0 14px 30px -14px rgba(255, 106, 26, 0.7);
   transition: transform 0.25s var(--ease), background 0.25s var(--ease);
 }
 
 .back-top:hover {
   transform: translateY(-3px);
-  background: var(--orange-bright);
+  background: var(--orange);
+  color: #170b03;
 }
 
 .back-top svg {

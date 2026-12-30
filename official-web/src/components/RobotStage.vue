@@ -309,13 +309,13 @@ onBeforeUnmount(() => {
 .bubble {
   position: relative;
   padding: 9px 18px;
-  border: 1px solid rgba(255, 106, 26, 0.45);
+  border: 1px solid rgba(255, 106, 26, 0.4);
   border-radius: 14px 14px 14px 4px;
-  background: rgba(22, 22, 27, 0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(16, 16, 20, 0.78);
+  backdrop-filter: blur(12px);
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-on-dark);
+  color: var(--text);
   white-space: nowrap;
   box-shadow: 0 16px 38px -20px rgba(255, 106, 26, 0.85);
 }
@@ -327,9 +327,9 @@ onBeforeUnmount(() => {
   bottom: -6px;
   width: 10px;
   height: 10px;
-  background: rgba(22, 22, 27, 0.92);
-  border-right: 1px solid rgba(255, 106, 26, 0.45);
-  border-bottom: 1px solid rgba(255, 106, 26, 0.45);
+  background: rgba(16, 16, 20, 0.85);
+  border-right: 1px solid rgba(255, 106, 26, 0.4);
+  border-bottom: 1px solid rgba(255, 106, 26, 0.4);
   transform: translateX(-50%) rotate(45deg);
 }
 
@@ -658,10 +658,11 @@ onBeforeUnmount(() => {
 
 .mood-btn {
   padding: 8px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-on-dark-dim);
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(8px);
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 500;
   transition:
@@ -678,8 +679,8 @@ onBeforeUnmount(() => {
 }
 
 .mood-btn.active {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: linear-gradient(135deg, #ff7a2e, #ff5a05);
+  border-color: transparent;
   color: #170b03;
   font-weight: 700;
 }

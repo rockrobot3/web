@@ -35,9 +35,9 @@ const nav = [
 
 <style scoped>
 .site-footer {
-  background: #060608;
-  color: var(--text-on-dark-dim);
-  border-top: 1px solid var(--line-dark);
+  background: #030304;
+  color: var(--text-muted);
+  border-top: 1px solid var(--line);
 }
 
 .footer-inner {

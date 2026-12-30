@@ -22,7 +22,7 @@ function onScroll() {
   let current = ''
   for (const item of navItems) {
     const el = document.getElementById(item.id)
-    if (el && el.getBoundingClientRect().top <= 160) {
+    if (el && el.getBoundingClientRect().top <= 170) {
       current = item.id
     }
   }
@@ -112,18 +112,17 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  color: var(--text-on-dark);
+  color: var(--text);
   transition:
-    background 0.3s var(--ease),
-    color 0.3s var(--ease),
-    border-color 0.3s var(--ease);
+    background 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    backdrop-filter 0.35s var(--ease);
   border-bottom: 1px solid transparent;
 }
 
 .site-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  color: var(--ink);
+  background: rgba(8, 8, 10, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
   border-bottom-color: var(--line);
 }
 
@@ -147,13 +146,10 @@ onBeforeUnmount(() => {
   fill: none;
   stroke: var(--orange);
   stroke-width: 1.9;
+  filter: drop-shadow(0 0 8px rgba(255, 106, 26, 0.5));
 }
 
-.mark-eye {
-  fill: var(--orange);
-  stroke: none;
-}
-
+.mark-eye,
 .mark-tip {
   fill: var(--orange);
   stroke: none;
@@ -167,7 +163,7 @@ onBeforeUnmount(() => {
 .brand-en {
   font-size: 10px;
   letter-spacing: 0.22em;
-  opacity: 0.6;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
@@ -181,8 +177,8 @@ onBeforeUnmount(() => {
   position: relative;
   font-size: 14.5px;
   font-weight: 500;
-  opacity: 0.78;
-  transition: opacity 0.2s var(--ease), color 0.2s var(--ease);
+  color: var(--text-muted);
+  transition: color 0.25s var(--ease);
 }
 
 .desktop-nav a::after {
@@ -192,19 +188,16 @@ onBeforeUnmount(() => {
   right: 0;
   bottom: -8px;
   height: 2px;
+  border-radius: 2px;
   background: var(--orange);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
 .desktop-nav a:hover,
 .desktop-nav a.active {
-  opacity: 1;
-}
-
-.desktop-nav a.active {
-  color: var(--orange);
+  color: #fff;
 }
 
 .desktop-nav a.active::after {
@@ -212,11 +205,12 @@ onBeforeUnmount(() => {
 }
 
 .desktop-nav .nav-cta {
-  opacity: 1;
-  padding: 7px 15px;
-  border: 1px solid currentColor;
-  border-radius: 9px;
-  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  padding: 7px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .desktop-nav .nav-cta::after {
@@ -237,17 +231,17 @@ onBeforeUnmount(() => {
   gap: 6px;
   width: 42px;
   height: 42px;
-  border: 1px solid currentColor;
-  border-radius: 10px;
-  background: transparent;
-  color: inherit;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
 }
 
 .menu-toggle span {
   width: 18px;
   height: 2px;
   background: currentColor;
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
 .is-open .menu-toggle span:first-child {
@@ -261,16 +255,16 @@ onBeforeUnmount(() => {
 .mobile-nav {
   display: flex;
   flex-direction: column;
-  padding: 12px 20px 20px;
-  background: var(--ink);
-  color: var(--text-on-dark);
-  border-top: 1px solid var(--line-dark);
+  padding: 10px 20px 18px;
+  background: rgba(10, 10, 13, 0.96);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
 }
 
 .mobile-nav a {
   padding: 14px 4px;
   font-size: 16px;
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 .mobile-nav a:last-child {
@@ -280,7 +274,7 @@ onBeforeUnmount(() => {
 
 .drop-enter-active,
 .drop-leave-active {
-  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
 }
 
 .drop-enter-from,
@@ -295,7 +289,7 @@ onBeforeUnmount(() => {
   bottom: -1px;
   width: 100%;
   height: 2px;
-  background: var(--orange);
+  background: linear-gradient(90deg, var(--orange), var(--orange-bright));
   transform-origin: left;
   transform: scaleX(0);
 }

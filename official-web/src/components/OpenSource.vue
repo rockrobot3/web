@@ -13,7 +13,8 @@ const links = [
 </script>
 
 <template>
-  <section id="opensource" class="section is-dark">
+  <section id="opensource" class="section is-soft">
+    <div class="open-glow" aria-hidden="true"></div>
     <div class="container">
       <header class="sec-head" v-reveal>
         <span class="sec-label">开源</span>
@@ -40,7 +41,7 @@ const links = [
         <a
           v-for="(link, i) in links"
           :key="link.title"
-          class="link-card"
+          class="link-card glass"
           :href="link.url"
           target="_blank"
           rel="noopener"
@@ -58,6 +59,19 @@ const links = [
 </template>
 
 <style scoped>
+.open-glow {
+  position: absolute;
+  left: 50%;
+  top: -140px;
+  width: 900px;
+  height: 560px;
+  margin-left: -450px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 106, 26, 0.16), transparent 68%);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -67,6 +81,7 @@ const links = [
 }
 
 .links {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
@@ -78,18 +93,15 @@ const links = [
   justify-content: space-between;
   gap: 18px;
   padding: 28px;
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.02);
   transition:
-    transform 0.3s var(--ease),
-    border-color 0.3s var(--ease),
-    background 0.3s var(--ease);
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    background 0.35s var(--ease);
 }
 
 .link-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 106, 26, 0.6);
+  transform: translateY(-5px);
+  border-color: rgba(255, 106, 26, 0.55);
   background: rgba(255, 106, 26, 0.07);
 }
 
@@ -106,7 +118,7 @@ const links = [
 
 .go {
   font-size: 18px;
-  color: var(--text-on-dark-dim);
+  color: var(--text-muted);
   transition: transform 0.3s var(--ease), color 0.3s var(--ease);
 }
 
@@ -135,7 +147,6 @@ const links = [
 
   .link-top {
     flex: 1;
-    gap: 12px;
   }
 
   .url {

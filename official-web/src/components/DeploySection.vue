@@ -32,7 +32,8 @@ const steps = [
 </script>
 
 <template>
-  <section id="deploy" class="section is-soft">
+  <section id="deploy" class="section">
+    <div class="deploy-glow" aria-hidden="true"></div>
     <div class="container">
       <header class="sec-head" v-reveal>
         <span class="sec-label">部署</span>
@@ -58,7 +59,7 @@ const steps = [
         </div>
       </div>
 
-      <div class="stage" v-reveal="100">
+      <div class="stage glass" v-reveal="100">
         <div class="board-col">
           <transition name="board" mode="out-in">
             <svg
@@ -124,7 +125,7 @@ const steps = [
       </div>
 
       <div class="steps">
-        <div v-for="(s, i) in steps" :key="s.no" class="step" v-reveal="i * 90">
+        <div v-for="(s, i) in steps" :key="s.no" class="step glass" v-reveal="i * 90">
           <span class="step-no">{{ s.no }}</span>
           <h3>{{ s.title }}</h3>
         </div>
@@ -134,6 +135,18 @@ const steps = [
 </template>
 
 <style scoped>
+.deploy-glow {
+  position: absolute;
+  top: 20%;
+  right: -220px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 106, 26, 0.13), transparent 68%);
+  filter: blur(90px);
+  pointer-events: none;
+}
+
 .switcher-wrap {
   display: flex;
   justify-content: center;
@@ -147,7 +160,8 @@ const steps = [
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
 }
 
 .pill {
@@ -157,9 +171,10 @@ const steps = [
   width: calc(50% - 6px);
   height: calc(100% - 12px);
   border-radius: 999px;
-  background: var(--ink);
+  background: linear-gradient(135deg, #ff7a2e, #ff5a05);
+  box-shadow: 0 10px 28px -12px rgba(255, 106, 26, 0.85);
   transform: translateX(calc(var(--i, 0) * 100%));
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.38s var(--ease);
 }
 
 .switch-btn {
@@ -170,29 +185,28 @@ const steps = [
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 14px;
   font-weight: 600;
   transition: color 0.25s var(--ease);
 }
 
 .switch-btn:hover {
-  color: var(--ink);
+  color: var(--text);
 }
 
 .switch-btn.active {
-  color: #fff;
+  color: #170b03;
 }
 
 .stage {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 40px;
   padding: 44px;
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  background: var(--paper);
+  overflow: hidden;
 }
 
 .board-col {
@@ -207,26 +221,27 @@ const steps = [
   width: 100%;
   max-width: 320px;
   height: auto;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
 }
 
 .pcb {
-  fill: #17171d;
-  stroke: rgba(255, 255, 255, 0.12);
+  fill: #16161c;
+  stroke: rgba(255, 255, 255, 0.14);
   stroke-width: 1.5;
 }
 
 .hole {
-  fill: #f5f5f7;
+  fill: #0a0a0d;
 }
 
 .chip {
-  fill: #23232b;
-  stroke: rgba(255, 106, 26, 0.6);
+  fill: #22222a;
+  stroke: rgba(255, 106, 26, 0.62);
   stroke-width: 1.4;
 }
 
 .shield {
-  fill: #26262e;
+  fill: #24242c;
   stroke: rgba(255, 255, 255, 0.2);
   stroke-width: 1.2;
 }
@@ -248,13 +263,13 @@ const steps = [
 }
 
 .port {
-  fill: #2c2c35;
+  fill: #2b2b34;
   stroke: rgba(255, 255, 255, 0.18);
   stroke-width: 1;
 }
 
 .pins rect {
-  fill: #c9c5cf;
+  fill: #b9b5c0;
 }
 
 .antenna {
@@ -275,7 +290,7 @@ const steps = [
 
 .trace {
   fill: none;
-  stroke: rgba(255, 106, 26, 0.45);
+  stroke: rgba(255, 106, 26, 0.5);
   stroke-width: 1.6;
   stroke-dasharray: 5 5;
   animation: dash 3s linear infinite;
@@ -284,13 +299,13 @@ const steps = [
 .caption {
   font-size: 13px;
   font-weight: 600;
-  color: var(--orange-deep);
   letter-spacing: 0.04em;
+  color: var(--orange-bright);
 }
 
 .board-enter-active,
 .board-leave-active {
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
 }
 
 .board-enter-from {
@@ -313,25 +328,25 @@ const steps = [
 .tagline {
   font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--orange-deep);
+  letter-spacing: 0.14em;
+  color: var(--orange);
 }
 
 .detail h3 {
   margin: 12px 0 10px;
   font-size: 28px;
-  color: var(--ink);
+  color: #fff;
 }
 
 .detail p {
   font-size: 16px;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .hardware {
   margin-top: 22px;
   font-size: 13.5px;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .roles {
@@ -343,16 +358,16 @@ const steps = [
 
 .roles span {
   padding: 7px 14px;
+  border: 1px solid rgba(255, 106, 26, 0.28);
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--paper-soft);
+  background: rgba(255, 106, 26, 0.07);
   font-size: 13px;
-  color: var(--ink);
+  color: #f1d9c8;
 }
 
 .detail-enter-active,
 .detail-leave-active {
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
 }
 
 .detail-enter-from {
@@ -374,15 +389,13 @@ const steps = [
 
 .step {
   padding: 26px 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), background 0.3s var(--ease);
 }
 
 .step:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 106, 26, 0.5);
+  border-color: rgba(255, 106, 26, 0.45);
+  background: rgba(255, 106, 26, 0.06);
 }
 
 .step-no {
@@ -396,7 +409,7 @@ const steps = [
 
 .step h3 {
   font-size: 18px;
-  color: var(--ink);
+  color: #fff;
 }
 
 @keyframes led {
