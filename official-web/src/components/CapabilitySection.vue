@@ -29,39 +29,39 @@ function onCellMove(event: MouseEvent) {
         <article v-for="card in cards" :key="card.title" class="cell" @mousemove="onCellMove">
           <span class="icon" aria-hidden="true">
             <svg v-if="card.icon === 'mic'" viewBox="0 0 24 24">
-              <rect x="9" y="3" width="6" height="11" rx="3" />
-              <path d="M5.5 11a6.5 6.5 0 0 0 13 0" />
-              <path d="M12 17.5V21" />
-              <path d="M8.5 21h7" />
+              <rect x="8.6" y="2.8" width="6.8" height="11.6" rx="3.4" />
+              <path d="M5.4 11.4v.9a6.6 6.6 0 0 0 13.2 0v-.9" />
+              <path d="M12 18.9v2.3" />
+              <path d="M8.4 21.2h7.2" />
+              <path d="M10.4 6.2h3.2" />
             </svg>
             <svg v-else-if="card.icon === 'face'" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="7" />
-              <rect x="6.2" y="7.2" width="11.6" height="9.6" rx="4.8" />
-              <rect class="fill" x="8.8" y="10" width="2.2" height="4" rx="1.1" />
-              <rect class="fill" x="13" y="10" width="2.2" height="4" rx="1.1" />
+              <rect x="3.2" y="4.6" width="17.6" height="14.8" rx="5.2" />
+              <rect class="fill" x="7.9" y="8.8" width="2.5" height="6.4" rx="1.25" />
+              <rect class="fill" x="13.6" y="8.8" width="2.5" height="6.4" rx="1.25" />
             </svg>
             <svg v-else-if="card.icon === 'motion'" viewBox="0 0 24 24">
-              <path d="M19.5 12a7.5 7.5 0 0 0-12.8-5.3" />
-              <path d="M4.5 12a7.5 7.5 0 0 0 12.8 5.3" />
-              <path d="M6.7 3.2v3.8h3.8" />
-              <path d="M17.3 20.8V17h-3.8" />
-              <circle cx="12" cy="12" r="2.6" />
-              <circle class="fill" cx="12" cy="12" r="1.1" />
+              <path d="M19.6 9.4A8.2 8.2 0 0 0 6 6.6" />
+              <path d="M4.4 14.6a8.2 8.2 0 0 0 13.6 2.8" />
+              <path d="M6.2 3.2v3.8h3.8" />
+              <path d="M17.8 20.8V17h-3.8" />
+              <circle cx="12" cy="12" r="3.2" />
+              <circle class="fill" cx="12" cy="12" r="1.25" />
             </svg>
             <svg v-else-if="card.icon === 'power'" viewBox="0 0 24 24">
-              <rect x="2.5" y="7" width="16" height="10" rx="2.5" />
-              <path d="M21.5 10.5v3" />
-              <path class="fill" d="M12.6 8.5 9.4 12.6h3l-1 3 3.2-4.1h-3z" />
+              <rect x="2.6" y="7.1" width="15.8" height="9.8" rx="2.7" />
+              <path d="M21.2 10.3v3.4" />
+              <path class="fill" d="M12.9 8.6 9.3 12.6h2.7l-.9 2.8 3.6-4h-2.7z" />
             </svg>
             <svg v-else-if="card.icon === 'shield'" viewBox="0 0 24 24">
-              <path d="M12 3 19 6v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" />
-              <path d="m9 12 2 2 4-4" />
+              <path d="M12 3.1 19 5.8v6c0 3.9-2.9 7-7 9.1-4.1-2.1-7-5.2-7-9.1v-6z" />
+              <path d="M8.8 11.9 11 14.1l4.3-4.5" />
             </svg>
             <svg v-else viewBox="0 0 24 24">
-              <path d="M20 11a8 8 0 0 0-14.5-4.5" />
-              <path d="M4 13a8 8 0 0 0 14.5 4.5" />
-              <path d="M5 3v4h4" />
-              <path d="M19 21v-4h-4" />
+              <path d="M19.7 10.8A8.1 8.1 0 0 0 5.6 7.4" />
+              <path d="M4.3 13.2a8.1 8.1 0 0 0 14.1 3.4" />
+              <path d="M5.6 3.4v4h4" />
+              <path d="M18.4 20.6v-4h-4" />
             </svg>
           </span>
 
@@ -138,28 +138,40 @@ function onCellMove(event: MouseEvent) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   margin-bottom: 22px;
-  border: 1px solid rgba(255, 106, 26, 0.18);
-  border-radius: 13px;
-  background: linear-gradient(150deg, rgba(255, 106, 26, 0.14), rgba(255, 106, 26, 0.04));
+  border: 1px solid rgba(255, 128, 54, 0.28);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 90% 80% at 30% 0%, rgba(255, 176, 115, 0.16), transparent 70%),
+    linear-gradient(155deg, rgba(255, 106, 26, 0.13), rgba(255, 106, 26, 0.03));
   color: var(--orange-bright);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 22px -16px rgba(255, 106, 26, 0.8);
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
 }
 
 .cell:hover .icon {
-  background: var(--orange);
+  border-color: var(--orange);
+  background: linear-gradient(155deg, #ff8a3f, #f25b08);
   color: #170b03;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -14px rgba(255, 106, 26, 0.9);
 }
 
 .icon svg {
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.55;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

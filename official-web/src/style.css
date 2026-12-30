@@ -5,7 +5,7 @@
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
   --text: #f5f2ed;
-  --text-muted: #9a96a3;
+  --text-muted: #a5a1af;
   --orange: #ff6a1a;
   --orange-bright: #ffb073;
   --radius: 24px;
@@ -82,7 +82,7 @@ button {
 
 .section {
   position: relative;
-  padding: 128px 0;
+  padding: 132px 0;
 }
 
 .section > .container {
@@ -108,7 +108,7 @@ button {
 /* 统一居中章节标题 */
 .sec-head {
   max-width: 900px;
-  margin: 0 auto 60px;
+  margin: 0 auto 64px;
   text-align: center;
 }
 

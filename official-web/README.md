@@ -25,7 +25,7 @@ npm run build
 ## 设计系统
 
 - 色彩：深空黑 `#050506` / 玻璃白 / 主题橙 `#ff6a1a`，变量集中在 `src/style.css`。
-- 首屏背景：`HeroBackdrop.vue` 以低分辨率绘制极光网格（暖橙/琥珀/珊瑚/微紫）再平滑放大，叠加柔和光斑、细星与缓慢游动的星尘光点；随鼠标产生柔和涡旋呼应、随滚动淡出，不使用线条描边。
+- 首屏背景：`HeroBackdrop.vue` 以低分辨率光场绘制多组大尺度柔光（暖橙主光、琥珀、余烬与微紫冷光）再平滑放大，缓慢呼吸漂移并随鼠标轻微位移，随滚动淡出；不使用粒子、线条或硬边描边。
 - 动效：`v-reveal` 预触发滚动入场（提前 120px 触发，避免信息缺失），支持 `prefers-reduced-motion`。
 - 布局：流式网格与弹性容器，无绝对定位叠压内容；`overflow-x: clip` 保证无横向滚动；字号按视口 clamp 适配多端。
 
@@ -33,11 +33,11 @@ npm run build
 
 - `SiteHeader.vue`：固定顶栏，滚动毛玻璃、阅读进度条、导航高亮、移动端菜单。
 - `HeroSection.vue`：极简英雄区，大标题、一句说明、滚动视差与悬浮机器人舞台。
-- `HeroBackdrop.vue`：极光网格 + 星尘光点 + 柔光光斑背景，随鼠标与滚动变化。
-- `RobotStage.vue`：电视造型机器人头像（金属倒角机身、深色屏幕、双眼神、底座支架，无天线无耳朵），6 种眼神表情（点击本体或 6 个指示点切换）、视线跟随、气泡联动。
+- `HeroBackdrop.vue`：平滑流动的柔光场背景，随鼠标与滚动变化。
+- `RobotStage.vue`：线条方框 + 双眼的意象化机器人（无天线、无耳朵、无底座细节），6 种眼神表情自动轮播、视线跟随鼠标。
 - `CapabilitySection.vue`：六项能力，发丝线分隔的 3×2 极简网格 + 语音波形 + 鼠标聚光。
 - `ArchitectureSection.vue`：分层架构蓝图设计图（模块层 / 底座层事件总线 / 承载层 + 启动前校验纵轨），含流动光点与悬浮高亮。
-- `BoardDiagram.vue`：高精度 Linux 单板机与 ESP32 板卡 SVG 设计图（SoC/内存/接口/走线/屏蔽罩/PCB 天线）。
+- `BoardDiagram.vue`：高精度 Linux 单板机与 ESP32 板卡 SVG 设计图（SoC 引脚/内存/电感电容/FPC/接口/过孔/走线/屏蔽罩/PCB 蛇形天线）。
 - `DeploySection.vue`：跨芯片部署，胶囊切换 Linux / ESP32、板卡图示、极简三步骤与「0 行代码改动」徽标。
 - `OpenSource.vue`：单条三段式开源入口条。
 - `SiteFooter.vue`：极简页脚。

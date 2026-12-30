@@ -128,16 +128,16 @@ h1 {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(700px, 94vw);
-  height: 400px;
+  width: min(760px, 96vw);
+  height: 420px;
   transform: translate(-50%, -50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 124, 48, 0.17) 0%,
-    rgba(255, 100, 26, 0.06) 42%,
-    transparent 70%
+    rgba(255, 124, 48, 0.14) 0%,
+    rgba(255, 100, 26, 0.05) 44%,
+    transparent 72%
   );
-  filter: blur(26px);
+  filter: blur(30px);
   animation: glow 9s ease-in-out infinite;
   pointer-events: none;
 }

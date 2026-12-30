@@ -51,17 +51,24 @@ onBeforeUnmount(() => {
       <a class="brand" href="#top" aria-label="洛克三号首页" @click="closeMenu">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
           <defs>
-            <linearGradient id="brand-shell" x1="0.15" y1="0" x2="0.85" y2="1">
-              <stop offset="0%" stop-color="#ffc99c" />
-              <stop offset="55%" stop-color="#ff8a3f" />
-              <stop offset="100%" stop-color="#f05705" />
+            <linearGradient id="brand-line" x1="0.08" y1="0" x2="0.92" y2="1">
+              <stop offset="0%" stop-color="#ffe0c7" />
+              <stop offset="50%" stop-color="#ff9a52" />
+              <stop offset="100%" stop-color="#ff6a1a" />
             </linearGradient>
           </defs>
-          <rect x="4" y="6" width="24" height="18.6" rx="5.4" fill="url(#brand-shell)" />
-          <rect x="7.6" y="9.4" width="16.8" height="11.8" rx="3.8" fill="#0b0b10" />
-          <rect x="11" y="12.2" width="3.4" height="6" rx="1.7" fill="#ffe0c7" />
-          <rect x="17.6" y="12.2" width="3.4" height="6" rx="1.7" fill="#ffe0c7" />
-          <rect x="11.4" y="26" width="9.2" height="2" rx="1" fill="url(#brand-shell)" />
+          <rect
+            x="4.6"
+            y="6.4"
+            width="22.8"
+            height="19.2"
+            rx="6.2"
+            fill="none"
+            stroke="url(#brand-line)"
+            stroke-width="2.2"
+          />
+          <rect x="10.6" y="12.2" width="3.6" height="7.4" rx="1.8" fill="#ffd0a8" />
+          <rect x="17.8" y="12.2" width="3.6" height="7.4" rx="1.8" fill="#ffd0a8" />
         </svg>
         <span class="brand-name">洛克三号</span>
       </a>
