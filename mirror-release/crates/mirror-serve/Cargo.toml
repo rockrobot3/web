@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# mirror-serve：制品镜像源 HTTP 服务。只返回 200/404，禁止 3xx；路径越界一律 404（fail-closed）。
+[package]
+name = "mirror-serve"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axum = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
