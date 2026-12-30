@@ -14,25 +14,18 @@ const nav = [
     <div class="container footer-inner">
       <a class="brand" href="#top">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <defs>
-            <linearGradient id="footer-line" x1="0.08" y1="0" x2="0.92" y2="1">
-              <stop offset="0%" stop-color="#ffe0c7" />
-              <stop offset="50%" stop-color="#ff9a52" />
-              <stop offset="100%" stop-color="#ff6a1a" />
-            </linearGradient>
-          </defs>
           <rect
             x="4.6"
             y="6.4"
             width="22.8"
             height="19.2"
-            rx="6.2"
+            rx="5.4"
             fill="none"
-            stroke="url(#footer-line)"
+            stroke="#ffffff"
             stroke-width="2.2"
           />
-          <rect x="10.6" y="12.2" width="3.6" height="7.4" rx="1.8" fill="#ffd0a8" />
-          <rect x="17.8" y="12.2" width="3.6" height="7.4" rx="1.8" fill="#ffd0a8" />
+          <rect x="10.6" y="12.2" width="3.6" height="7.4" rx="0.8" fill="#ffffff" />
+          <rect x="17.8" y="12.2" width="3.6" height="7.4" rx="0.8" fill="#ffffff" />
         </svg>
         洛克三号
       </a>
@@ -76,7 +69,7 @@ const nav = [
 .brand-mark {
   width: 24px;
   height: 24px;
-  filter: drop-shadow(0 0 6px rgba(255, 106, 26, 0.4));
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.24));
 }
 
 .footer-nav {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 
-const moods = ['happy', 'curious', 'listening', 'thinking', 'excited', 'wink'] as const
+const moods = ['active', 'focused', 'listening', 'thinking', 'alert', 'wink'] as const
 type Mood = (typeof moods)[number]
 
 const moodIndex = ref(0)
@@ -34,7 +34,7 @@ onMounted(() => {
   window.addEventListener('pointermove', onPointerMove, { passive: true })
   autoTimer = window.setInterval(() => {
     moodIndex.value = (moodIndex.value + 1) % moods.length
-  }, 4600)
+  }, 4200)
 })
 
 onBeforeUnmount(() => {
@@ -56,84 +56,72 @@ onBeforeUnmount(() => {
       aria-label="洛克三号机器人"
     >
       <defs>
-        <linearGradient id="rb-stroke" x1="0.08" y1="0" x2="0.92" y2="1">
-          <stop offset="0%" stop-color="#fff3e6" stop-opacity="0.96" />
-          <stop offset="46%" stop-color="#ffb27a" stop-opacity="0.92" />
-          <stop offset="100%" stop-color="#ff6a1a" stop-opacity="0.86" />
+        <linearGradient id="rb-eye" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="70%" stop-color="#f2f3f6" />
+          <stop offset="100%" stop-color="#cdd1d9" />
         </linearGradient>
-        <radialGradient id="rb-fill" cx="50%" cy="34%" r="78%">
-          <stop offset="0%" stop-color="#ffb27a" stop-opacity="0.1" />
-          <stop offset="52%" stop-color="#ffffff" stop-opacity="0.028" />
+        <filter id="rb-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="5" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <radialGradient id="rb-fill" cx="50%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05" />
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
         </radialGradient>
-        <linearGradient id="rb-eye" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fff9f0" />
-          <stop offset="48%" stop-color="#ffd6ac" />
-          <stop offset="100%" stop-color="#ff8a3f" />
-        </linearGradient>
       </defs>
 
       <g class="robot-body">
-        <rect class="frame-fill" x="58" y="56" width="204" height="148" rx="40" />
-        <rect class="frame-line" x="58" y="56" width="204" height="148" rx="40" />
+        <rect class="frame-fill" x="58" y="56" width="204" height="148" rx="24" />
+        <rect class="frame-line" x="58" y="56" width="204" height="148" rx="24" />
 
         <g class="eyes" :style="eyeStyle">
           <transition name="eyes" mode="out-in">
             <g :key="current" class="eye-set">
-              <template v-if="current === 'happy'">
-                <path class="eye-arc" d="M104 136 Q122 112 140 136" />
-                <path class="eye-arc" d="M180 136 Q198 112 216 136" />
+              <template v-if="current === 'active'">
+                <g class="eye-blink">
+                  <rect class="eye-pill" x="107" y="108" width="30" height="44" rx="3" />
+                  <rect class="eye-pill" x="183" y="108" width="30" height="44" rx="3" />
+                </g>
               </template>
 
-              <template v-else-if="current === 'curious'">
+              <template v-else-if="current === 'focused'">
                 <g class="eye-blink">
-                  <rect class="eye-pill" x="104" y="106" width="36" height="52" rx="16" />
-                  <circle class="eye-shine" cx="116" cy="121" r="4.4" />
-                </g>
-                <g class="eye-blink" style="animation-delay: 0.06s">
-                  <rect class="eye-pill" x="186" y="118" width="24" height="34" rx="12" />
-                  <circle class="eye-shine small" cx="194" cy="128" r="3" />
+                  <rect class="eye-pill" x="102" y="123" width="40" height="13" rx="2" />
+                  <rect class="eye-pill" x="178" y="123" width="40" height="13" rx="2" />
                 </g>
               </template>
 
               <template v-else-if="current === 'listening'">
                 <g class="eye-blink">
-                  <rect class="eye-pill" x="106" y="106" width="32" height="50" rx="15" />
-                  <circle class="eye-shine" cx="117" cy="121" r="4" />
-                </g>
-                <g class="eye-blink" style="animation-delay: 0.08s">
-                  <rect class="eye-pill" x="182" y="106" width="32" height="50" rx="15" />
-                  <circle class="eye-shine" cx="193" cy="121" r="4" />
+                  <rect class="eye-pill scan-y" x="110" y="102" width="24" height="56" rx="2" />
+                  <rect class="eye-pill scan-y" x="186" y="102" width="24" height="56" rx="2" />
                 </g>
               </template>
 
               <template v-else-if="current === 'thinking'">
-                <g class="eye-blink">
-                  <rect class="eye-pill" x="110" y="102" width="28" height="30" rx="13" />
-                  <circle class="eye-shine small" cx="123" cy="113" r="3" />
-                </g>
-                <g class="eye-blink" style="animation-delay: 0.06s">
-                  <rect class="eye-pill" x="186" y="102" width="28" height="30" rx="13" />
-                  <circle class="eye-shine small" cx="199" cy="113" r="3" />
+                <g class="eye-drift">
+                  <g class="eye-blink">
+                    <rect class="eye-pill" x="108" y="106" width="32" height="32" rx="2" />
+                    <rect class="eye-pill" x="188" y="122" width="18" height="18" rx="2" />
+                  </g>
                 </g>
               </template>
 
-              <template v-else-if="current === 'excited'">
+              <template v-else-if="current === 'alert'">
                 <g class="eye-blink">
-                  <rect class="eye-pill big" x="100" y="100" width="44" height="60" rx="20" />
-                  <circle class="eye-shine" cx="115" cy="119" r="5" />
-                </g>
-                <g class="eye-blink" style="animation-delay: 0.06s">
-                  <rect class="eye-pill big" x="176" y="100" width="44" height="60" rx="20" />
-                  <circle class="eye-shine" cx="191" cy="119" r="5" />
+                  <rect class="eye-pill" x="105" y="108" width="30" height="46" rx="2" transform="rotate(16 120 131)" />
+                  <rect class="eye-pill" x="185" y="108" width="30" height="46" rx="2" transform="rotate(-16 200 131)" />
                 </g>
               </template>
 
               <template v-else>
-                <path class="eye-arc" d="M104 136 Q122 112 140 136" />
                 <g class="eye-blink">
-                  <rect class="eye-pill" x="184" y="106" width="28" height="46" rx="14" />
-                  <circle class="eye-shine" cx="195" cy="120" r="3.8" />
+                  <rect class="eye-pill" x="108" y="108" width="30" height="44" rx="3" />
+                  <rect class="eye-pill" x="178" y="123" width="40" height="13" rx="2" />
                 </g>
               </template>
             </g>
@@ -160,8 +148,8 @@ onBeforeUnmount(() => {
   inset: -18% -22%;
   background: radial-gradient(
     ellipse 46% 42% at 50% 50%,
-    rgba(255, 132, 58, 0.16),
-    rgba(255, 106, 26, 0.04) 52%,
+    rgba(255, 132, 58, 0.14),
+    rgba(255, 106, 26, 0.035) 52%,
     transparent 74%
   );
   filter: blur(18px);
@@ -188,10 +176,10 @@ onBeforeUnmount(() => {
 
 .frame-line {
   fill: none;
-  stroke: url(#rb-stroke);
-  stroke-width: 2.6;
-  filter: drop-shadow(0 0 12px rgba(255, 134, 64, 0.34))
-    drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.16))
+    drop-shadow(0 16px 30px rgba(0, 0, 0, 0.6));
 }
 
 .eyes {
@@ -200,7 +188,7 @@ onBeforeUnmount(() => {
 
 .eyes-enter-active,
 .eyes-leave-active {
-  transition: opacity 0.18s ease;
+  transition: opacity 0.14s linear;
 }
 
 .eyes-enter-from,
@@ -210,47 +198,27 @@ onBeforeUnmount(() => {
 
 .eye-pill {
   fill: url(#rb-eye);
-  filter: drop-shadow(0 0 10px rgba(255, 186, 132, 0.55));
-}
-
-.eye-pill.big {
-  filter: drop-shadow(0 0 15px rgba(255, 198, 148, 0.8));
-}
-
-.eye-shine {
-  fill: rgba(255, 255, 255, 0.92);
-}
-
-.eye-shine.small {
-  opacity: 0.82;
-}
-
-.eye-arc {
-  fill: none;
-  stroke: url(#rb-eye);
-  stroke-width: 10;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 10px rgba(255, 186, 132, 0.65));
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
 }
 
 .eye-blink {
   transform-origin: center;
   transform-box: fill-box;
-  animation: blink 5.4s infinite;
+  animation: blink 3.6s linear infinite;
 }
 
-.mood-excited .robot-body {
-  animation: bounce 0.72s ease-in-out infinite;
+.scan-y {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: scan-y 1.05s ease-in-out infinite alternate;
 }
 
-.mood-listening .eye-set {
-  transform-origin: 160px 130px;
-  transform-box: view-box;
-  animation: breathe 1.3s ease-in-out infinite alternate;
+.mood-alert .robot-body {
+  animation: bounce 0.68s steps(2, end) infinite;
 }
 
-.mood-thinking .eye-set {
-  animation: drift 2.8s ease-in-out infinite;
+.mood-thinking .eye-drift {
+  animation: drift 2.6s steps(2, end) infinite;
 }
 
 @keyframes float {
@@ -267,15 +235,11 @@ onBeforeUnmount(() => {
 @keyframes bounce {
   0%,
   100% {
-    transform: translateY(0) scale(1, 1);
+    transform: translateY(0);
   }
 
-  45% {
-    transform: translateY(-9px) scale(1.012, 0.988);
-  }
-
-  65% {
-    transform: translateY(-2px) scale(0.992, 1.008);
+  50% {
+    transform: translateY(-7px);
   }
 }
 
@@ -294,34 +258,41 @@ onBeforeUnmount(() => {
 
 @keyframes blink {
   0%,
-  92%,
+  90%,
   100% {
     transform: scaleY(1);
+    opacity: 1;
   }
 
-  95% {
-    transform: scaleY(0.1);
+  93% {
+    transform: scaleY(0.06);
+    opacity: 0.7;
+  }
+
+  96% {
+    transform: scaleY(1);
+    opacity: 1;
   }
 }
 
-@keyframes breathe {
+@keyframes scan-y {
   from {
-    transform: scaleY(0.92);
+    transform: scaleY(0.82);
   }
 
   to {
-    transform: scaleY(1.06);
+    transform: scaleY(1);
   }
 }
 
 @keyframes drift {
   0%,
   100% {
-    transform: translateX(-2px);
+    transform: translate(0, 0);
   }
 
   50% {
-    transform: translateX(4px);
+    transform: translate(6px, -2px);
   }
 }
 

@@ -14,6 +14,12 @@ interface Blob {
   ph: number
 }
 
+interface Diode {
+  x: number
+  y: number
+  warm: boolean
+}
+
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 let ctx: CanvasRenderingContext2D | null = null
 let mesh: HTMLCanvasElement | null = null
@@ -26,6 +32,7 @@ let mh = 0
 let reduced = false
 let time = 0
 let last = 0
+let diodes: Diode[] = []
 
 const pointer = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5 }
 
@@ -37,6 +44,23 @@ const blobs: Blob[] = [
   { rgb: '124, 128, 255', alpha: 0.045, r: 0.54, ox: 0.8, oy: 0.22, ax: 0.06, ay: 0.06, sx: 0.045, sy: 0.06, ph: 4.7 },
   { rgb: '255, 204, 164', alpha: 0.032, r: 0.42, ox: 0.48, oy: 0.22, ax: 0.05, ay: 0.04, sx: 0.04, sy: 0.05, ph: 5.6 },
 ]
+
+function buildDiodes() {
+  const gap = w < 768 ? 42 : 58
+  const cols = Math.ceil(w / gap) + 1
+  const rows = Math.ceil(h / gap) + 1
+  const list: Diode[] = []
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      list.push({
+        x: c * gap + 16,
+        y: r * gap + 16,
+        warm: (c * 3 + r * 5) % 5 !== 0,
+      })
+    }
+  }
+  diodes = list
+}
 
 function resize() {
   const canvas = canvasRef.value
@@ -59,6 +83,7 @@ function resize() {
   mesh.height = mh
   if (meshCtx) meshCtx.imageSmoothingEnabled = true
 
+  buildDiodes()
   draw(0)
   if (!reduced) {
     cancelAnimationFrame(raf)
@@ -89,6 +114,41 @@ function drawMesh() {
   meshCtx.globalCompositeOperation = 'source-over'
 }
 
+function drawDiodes() {
+  if (!ctx) return
+  const cx = w / 2
+  const cy = h * 0.54
+  ctx.globalCompositeOperation = 'lighter'
+
+  for (const d of diodes) {
+    const edge = Math.min(1, Math.hypot((d.x - cx) / (w * 0.5), (d.y - cy) / (h * 0.5)))
+    const mask = 0.2 + 0.8 * edge
+    const wave = Math.sin((d.x + d.y * 0.62) * 0.0068 - time * 0.4)
+    const band = Math.pow(Math.max(0, wave), 5)
+    const alpha = mask * (0.042 + band * 0.42)
+
+    const rgb = d.warm ? '255, 132, 66' : '255, 170, 100'
+    if (band > 0.06) {
+      const halo = 4.5 + band * 2.5
+      const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, halo)
+      g.addColorStop(0, `rgba(${rgb}, ${alpha * 0.42})`)
+      g.addColorStop(0.45, `rgba(${rgb}, ${alpha * 0.12})`)
+      g.addColorStop(1, `rgba(${rgb}, 0)`)
+      ctx.fillStyle = g
+      ctx.beginPath()
+      ctx.arc(d.x, d.y, halo, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    ctx.fillStyle = `rgba(${rgb}, ${alpha})`
+    ctx.beginPath()
+    ctx.arc(d.x, d.y, 1.1 + band * 0.5, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  ctx.globalCompositeOperation = 'source-over'
+}
+
 function draw(dt: number) {
   if (!ctx) return
   time += dt
@@ -111,6 +171,7 @@ function draw(dt: number) {
     ctx.drawImage(mesh, 0, 0, mw, mh, 0, 0, w, h)
   }
 
+  drawDiodes()
   ctx.globalAlpha = 1
 }
 
