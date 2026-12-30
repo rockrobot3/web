@@ -83,45 +83,45 @@ onBeforeUnmount(() => {
             <g :key="current" class="eye-set">
               <template v-if="current === 'active'">
                 <g class="eye-blink">
-                  <rect class="eye-pill" x="107" y="108" width="30" height="44" rx="3" />
-                  <rect class="eye-pill" x="183" y="108" width="30" height="44" rx="3" />
+                  <rect class="eye-pill" x="108" y="108" width="28" height="42" rx="7" />
+                  <rect class="eye-pill" x="184" y="108" width="28" height="42" rx="7" />
                 </g>
               </template>
 
               <template v-else-if="current === 'focused'">
                 <g class="eye-blink">
-                  <rect class="eye-pill" x="102" y="123" width="40" height="13" rx="2" />
-                  <rect class="eye-pill" x="178" y="123" width="40" height="13" rx="2" />
+                  <rect class="eye-pill" x="103" y="122" width="38" height="14" rx="6" />
+                  <rect class="eye-pill" x="179" y="122" width="38" height="14" rx="6" />
                 </g>
               </template>
 
               <template v-else-if="current === 'listening'">
                 <g class="eye-blink">
-                  <rect class="eye-pill scan-y" x="110" y="102" width="24" height="56" rx="2" />
-                  <rect class="eye-pill scan-y" x="186" y="102" width="24" height="56" rx="2" />
+                  <rect class="eye-pill scan-y" x="111" y="103" width="22" height="54" rx="8" />
+                  <rect class="eye-pill scan-y" x="187" y="103" width="22" height="54" rx="8" />
                 </g>
               </template>
 
               <template v-else-if="current === 'thinking'">
                 <g class="eye-drift">
                   <g class="eye-blink">
-                    <rect class="eye-pill" x="108" y="106" width="32" height="32" rx="2" />
-                    <rect class="eye-pill" x="188" y="122" width="18" height="18" rx="2" />
+                    <rect class="eye-pill" x="110" y="108" width="28" height="28" rx="7" />
+                    <rect class="eye-pill" x="186" y="119" width="20" height="20" rx="6" />
                   </g>
                 </g>
               </template>
 
               <template v-else-if="current === 'alert'">
                 <g class="eye-blink">
-                  <rect class="eye-pill" x="105" y="108" width="30" height="46" rx="2" transform="rotate(16 120 131)" />
-                  <rect class="eye-pill" x="185" y="108" width="30" height="46" rx="2" transform="rotate(-16 200 131)" />
+                  <rect class="eye-pill" x="107" y="108" width="28" height="44" rx="6" transform="rotate(9 121 130)" />
+                  <rect class="eye-pill" x="185" y="108" width="28" height="44" rx="6" transform="rotate(-9 199 130)" />
                 </g>
               </template>
 
               <template v-else>
                 <g class="eye-blink">
-                  <rect class="eye-pill" x="108" y="108" width="30" height="44" rx="3" />
-                  <rect class="eye-pill" x="178" y="123" width="40" height="13" rx="2" />
+                  <rect class="eye-pill" x="108" y="108" width="28" height="42" rx="7" />
+                  <rect class="eye-pill" x="179" y="122" width="38" height="14" rx="6" />
                 </g>
               </template>
             </g>
@@ -176,9 +176,9 @@ onBeforeUnmount(() => {
 
 .frame-line {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.92);
-  stroke-width: 2.4;
-  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.16))
+  stroke: rgba(186, 190, 198, 0.62);
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 10px rgba(200, 204, 212, 0.08))
     drop-shadow(0 16px 30px rgba(0, 0, 0, 0.6));
 }
 
@@ -198,7 +198,7 @@ onBeforeUnmount(() => {
 
 .eye-pill {
   fill: url(#rb-eye);
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.34));
 }
 
 .eye-blink {
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
 }
 
 .mood-alert .robot-body {
-  animation: bounce 0.68s steps(2, end) infinite;
+  animation: bounce 0.82s ease-in-out infinite;
 }
 
 .mood-thinking .eye-drift {
@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
   }
 
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-4px);
   }
 }
 

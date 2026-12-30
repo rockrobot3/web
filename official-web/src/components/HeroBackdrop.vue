@@ -46,7 +46,7 @@ const blobs: Blob[] = [
 ]
 
 function buildDiodes() {
-  const gap = w < 768 ? 42 : 58
+  const gap = w < 768 ? 36 : 44
   const cols = Math.ceil(w / gap) + 1
   const rows = Math.ceil(h / gap) + 1
   const list: Diode[] = []
@@ -122,17 +122,19 @@ function drawDiodes() {
 
   for (const d of diodes) {
     const edge = Math.min(1, Math.hypot((d.x - cx) / (w * 0.5), (d.y - cy) / (h * 0.5)))
-    const mask = 0.2 + 0.8 * edge
-    const wave = Math.sin((d.x + d.y * 0.62) * 0.0068 - time * 0.4)
-    const band = Math.pow(Math.max(0, wave), 5)
-    const alpha = mask * (0.042 + band * 0.42)
+    const mask = 0.34 + 0.66 * edge
+    const phase = (d.x + d.y * 0.62) * 0.0068
+    const wave = Math.sin(phase - time * 0.4)
+    const wave2 = Math.sin(phase * 1.55 + time * 0.26 + 1.4)
+    const band = Math.max(Math.pow(Math.max(0, wave), 5), Math.pow(Math.max(0, wave2), 6) * 0.7)
+    const alpha = mask * (0.06 + band * 0.6)
 
     const rgb = d.warm ? '255, 132, 66' : '255, 170, 100'
-    if (band > 0.06) {
-      const halo = 4.5 + band * 2.5
+    if (band > 0.05) {
+      const halo = 5 + band * 3
       const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, halo)
-      g.addColorStop(0, `rgba(${rgb}, ${alpha * 0.42})`)
-      g.addColorStop(0.45, `rgba(${rgb}, ${alpha * 0.12})`)
+      g.addColorStop(0, `rgba(${rgb}, ${alpha * 0.5})`)
+      g.addColorStop(0.45, `rgba(${rgb}, ${alpha * 0.15})`)
       g.addColorStop(1, `rgba(${rgb}, 0)`)
       ctx.fillStyle = g
       ctx.beginPath()
@@ -142,7 +144,7 @@ function drawDiodes() {
 
     ctx.fillStyle = `rgba(${rgb}, ${alpha})`
     ctx.beginPath()
-    ctx.arc(d.x, d.y, 1.1 + band * 0.5, 0, Math.PI * 2)
+    ctx.arc(d.x, d.y, 1.25 + band * 0.6, 0, Math.PI * 2)
     ctx.fill()
   }
 
