@@ -34,7 +34,6 @@ const steps = [
     <div class="deploy-glow" aria-hidden="true"></div>
     <div class="container">
       <header class="sec-head" v-reveal>
-        <span class="sec-label">部署</span>
         <h2 class="sec-title">换一块板，3 天上机。</h2>
       </header>
 
@@ -198,8 +197,8 @@ const steps = [
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 40px;
-  padding: 44px;
+  gap: 36px;
+  padding: 36px 40px;
   overflow: hidden;
 }
 
@@ -316,7 +315,7 @@ const steps = [
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 250px;
+  min-height: 210px;
 }
 
 .tagline {
@@ -327,13 +326,13 @@ const steps = [
 }
 
 .detail h3 {
-  margin: 12px 0 10px;
-  font-size: 28px;
+  margin: 10px 0 8px;
+  font-size: 24px;
   color: #fff;
 }
 
 .detail p {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text-muted);
 }
 

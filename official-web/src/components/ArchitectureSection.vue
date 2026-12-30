@@ -11,7 +11,6 @@ const carriers = ['Linux 单板计算机', '轻量 RTOS', '精简承载']
     <div class="arch-glow" aria-hidden="true"></div>
     <div class="container">
       <header class="sec-head" v-reveal>
-        <span class="sec-label">架构</span>
         <h2 class="sec-title">为长期演进而生。</h2>
       </header>
 

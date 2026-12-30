@@ -15,7 +15,6 @@ const cards = [
   <section id="capabilities" class="section">
     <div class="container">
       <header class="sec-head" v-reveal>
-        <span class="sec-label">能力</span>
         <h2 class="sec-title">一台完整的机器人。</h2>
       </header>
 
@@ -90,8 +89,8 @@ const cards = [
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 236px;
-  padding: 34px 32px;
+  min-height: 210px;
+  padding: 30px 28px;
   background: var(--bg);
   overflow: hidden;
   transition: background 0.35s var(--ease);
@@ -124,9 +123,9 @@ const cards = [
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 26px;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
   border-radius: 12px;
   background: rgba(255, 106, 26, 0.09);
   color: var(--orange-bright);
@@ -154,13 +153,13 @@ const cards = [
 }
 
 .cell h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
+  margin: 0 0 6px;
+  font-size: 17.5px;
   color: #fff;
 }
 
 .cell p {
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 

@@ -17,24 +17,8 @@ const links = [
     <div class="open-glow" aria-hidden="true"></div>
     <div class="container">
       <header class="sec-head" v-reveal>
-        <span class="sec-label">开源</span>
         <h2 class="sec-title">开源，从第一天开始。</h2>
       </header>
-
-      <div class="actions" v-reveal>
-        <a class="btn btn-primary" href="https://github.com/rockrobot3/rock3" target="_blank" rel="noopener">
-          前往 GitHub
-          <span class="btn-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a
-          class="btn btn-ghost"
-          href="https://github.com/rockrobot3/rock3/releases/latest"
-          target="_blank"
-          rel="noopener"
-        >
-          下载最新版本
-        </a>
-      </div>
 
       <div class="links glass" v-reveal="80">
         <a
@@ -70,18 +54,12 @@ const links = [
   pointer-events: none;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 44px;
-}
-
 .links {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 920px;
+  margin: 0 auto;
   overflow: hidden;
 }
 

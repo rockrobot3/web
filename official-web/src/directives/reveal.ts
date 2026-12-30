@@ -13,10 +13,14 @@ function getObserver(): IntersectionObserver {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px 120px 0px' },
     )
   }
   return observer
+}
+
+function show(el: HTMLElement) {
+  el.classList.add('is-visible')
 }
 
 export const vReveal: Directive<HTMLElement, number | undefined> = {
@@ -26,7 +30,12 @@ export const vReveal: Directive<HTMLElement, number | undefined> = {
       el.style.setProperty('--reveal-delay', `${binding.value}ms`)
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.classList.add('is-visible')
+      show(el)
+      return
+    }
+    const rect = el.getBoundingClientRect()
+    if (rect.top < window.innerHeight + 120) {
+      show(el)
       return
     }
     getObserver().observe(el)
