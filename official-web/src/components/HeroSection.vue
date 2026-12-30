@@ -98,7 +98,7 @@ h1 {
 }
 
 .grad-text {
-  background: linear-gradient(100deg, #ff7a2e 0%, #ffb27a 58%, #ffe2ca 100%);
+  background: linear-gradient(100deg, #ff9a52 0%, #ffc08f 55%, #fff0e2 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -128,17 +128,17 @@ h1 {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(760px, 96vw);
-  height: 430px;
+  width: min(700px, 94vw);
+  height: 400px;
   transform: translate(-50%, -50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 112, 36, 0.22) 0%,
-    rgba(255, 100, 26, 0.08) 40%,
-    transparent 68%
+    rgba(255, 124, 48, 0.17) 0%,
+    rgba(255, 100, 26, 0.06) 42%,
+    transparent 70%
   );
-  filter: blur(30px);
-  animation: glow 8s ease-in-out infinite;
+  filter: blur(26px);
+  animation: glow 9s ease-in-out infinite;
   pointer-events: none;
 }
 

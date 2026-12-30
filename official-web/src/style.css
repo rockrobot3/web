@@ -1,14 +1,14 @@
 :root {
-  --bg: #050506;
-  --bg-soft: #09090c;
+  --bg: #060607;
+  --bg-soft: #0a0a0d;
   --panel: rgba(255, 255, 255, 0.035);
-  --line: rgba(255, 255, 255, 0.085);
+  --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
-  --text: #f2f0eb;
-  --text-muted: #8f8b96;
+  --text: #f5f2ed;
+  --text-muted: #9a96a3;
   --orange: #ff6a1a;
-  --orange-bright: #ff9d5c;
-  --radius: 22px;
+  --orange-bright: #ffb073;
+  --radius: 24px;
   --sans: 'HarmonyOS Sans SC', 'MiSans', system-ui, -apple-system, 'PingFang SC', 'Segoe UI', Roboto,
     'Microsoft YaHei', sans-serif;
   --mono: ui-monospace, 'SF Mono', Consolas, monospace;
@@ -50,7 +50,7 @@ h3 {
   color: inherit;
   line-height: 1.15;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
@@ -75,54 +75,75 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 32px;
 }
 
 .section {
   position: relative;
-  padding: 116px 0;
+  padding: 128px 0;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 420px;
+  background: radial-gradient(ellipse 58% 100% at 50% 0%, rgba(255, 116, 40, 0.055), transparent 70%);
+  pointer-events: none;
 }
 
 .section.is-soft {
-  background: var(--bg-soft);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), var(--bg-soft) 18%, var(--bg-soft) 82%, rgba(255, 255, 255, 0.012));
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* 统一居中章节标题 */
 .sec-head {
   max-width: 900px;
-  margin: 0 auto 54px;
+  margin: 0 auto 60px;
   text-align: center;
 }
 
 .sec-title {
   margin: 0;
-  font-size: clamp(27px, 3.4vw, 46px);
+  font-size: clamp(28px, 3.5vw, 48px);
   line-height: 1.16;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-weight: 800;
+  background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, 0.72));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* 玻璃卡片基础 */
 .glass {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.014));
-  backdrop-filter: blur(12px);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015) 55%, rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 30px 70px -40px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(14px);
 }
 
 /* 滚动入场动效（预触发，避免信息缺失） */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(22px);
   filter: blur(5px);
   transition:
-    opacity 0.7s var(--ease),
-    transform 0.7s var(--ease),
-    filter 0.7s var(--ease);
+    opacity 0.75s var(--ease),
+    transform 0.75s var(--ease),
+    filter 0.75s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -155,7 +176,7 @@ button {
 
 @media (max-width: 900px) {
   .section {
-    padding: 86px 0;
+    padding: 92px 0;
   }
 
   .container {
@@ -163,13 +184,13 @@ button {
   }
 
   .sec-head {
-    margin-bottom: 40px;
+    margin-bottom: 44px;
   }
 }
 
 @media (max-width: 520px) {
   .section {
-    padding: 68px 0;
+    padding: 72px 0;
   }
 
   .container {
@@ -177,10 +198,10 @@ button {
   }
 
   .sec-title {
-    font-size: 26px;
+    font-size: 27px;
   }
 
   .sec-head {
-    margin-bottom: 32px;
+    margin-bottom: 34px;
   }
 }

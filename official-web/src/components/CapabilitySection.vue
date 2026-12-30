@@ -35,17 +35,18 @@ function onCellMove(event: MouseEvent) {
               <path d="M8.5 21h7" />
             </svg>
             <svg v-else-if="card.icon === 'face'" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" />
-              <circle class="fill" cx="9" cy="10" r="1.3" />
-              <circle class="fill" cx="15" cy="10" r="1.3" />
-              <path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2" />
+              <rect x="3" y="4" width="18" height="16" rx="7" />
+              <rect x="6.2" y="7.2" width="11.6" height="9.6" rx="4.8" />
+              <rect class="fill" x="8.8" y="10" width="2.2" height="4" rx="1.1" />
+              <rect class="fill" x="13" y="10" width="2.2" height="4" rx="1.1" />
             </svg>
             <svg v-else-if="card.icon === 'motion'" viewBox="0 0 24 24">
-              <path d="M20 12a8 8 0 0 0-14-5" />
-              <path d="M4 12a8 8 0 0 0 14 5" />
-              <path d="M6 3v4h4" />
-              <path d="M18 21v-4h-4" />
-              <circle class="fill" cx="12" cy="12" r="2.2" />
+              <path d="M19.5 12a7.5 7.5 0 0 0-12.8-5.3" />
+              <path d="M4.5 12a7.5 7.5 0 0 0 12.8 5.3" />
+              <path d="M6.7 3.2v3.8h3.8" />
+              <path d="M17.3 20.8V17h-3.8" />
+              <circle cx="12" cy="12" r="2.6" />
+              <circle class="fill" cx="12" cy="12" r="1.1" />
             </svg>
             <svg v-else-if="card.icon === 'power'" viewBox="0 0 24 24">
               <rect x="2.5" y="7" width="16" height="10" rx="2.5" />
@@ -86,8 +87,11 @@ function onCellMove(event: MouseEvent) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   border: 1px solid var(--line);
-  border-radius: 26px;
+  border-radius: 28px;
   background: var(--line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 30px 70px -46px rgba(0, 0, 0, 0.9);
   overflow: hidden;
 }
 
@@ -96,11 +100,11 @@ function onCellMove(event: MouseEvent) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 210px;
-  padding: 30px 28px;
-  background: var(--bg);
+  min-height: 214px;
+  padding: 32px 30px;
+  background: linear-gradient(165deg, #07070a, #050506 65%);
   overflow: hidden;
-  transition: background 0.35s var(--ease);
+  transition: background 0.4s var(--ease);
 }
 
 .cell::before {
@@ -134,13 +138,15 @@ function onCellMove(event: MouseEvent) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  background: rgba(255, 106, 26, 0.09);
+  width: 42px;
+  height: 42px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 106, 26, 0.18);
+  border-radius: 13px;
+  background: linear-gradient(150deg, rgba(255, 106, 26, 0.14), rgba(255, 106, 26, 0.04));
   color: var(--orange-bright);
-  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .cell:hover .icon {

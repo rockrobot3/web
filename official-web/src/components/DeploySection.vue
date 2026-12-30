@@ -113,10 +113,11 @@ const steps = [
   display: flex;
   width: min(100%, 440px);
   padding: 6px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
 }
 
 .pill {
@@ -159,8 +160,14 @@ const steps = [
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 36px;
-  padding: 36px 40px;
+  gap: 40px;
+  padding: 40px 44px;
+  background:
+    radial-gradient(ellipse 46% 62% at 27% 48%, rgba(255, 112, 38, 0.1), transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 55%, rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 34px 80px -48px rgba(0, 0, 0, 0.9);
   overflow: hidden;
 }
 
@@ -168,12 +175,12 @@ const steps = [
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .board-col :deep(.board-svg) {
   width: 100%;
-  max-width: 348px;
+  max-width: 368px;
   height: auto;
 }
 

@@ -112,12 +112,25 @@ const carriers = ['Linux 单板计算机', '轻量 RTOS', '精简承载']
 
 .blueprint {
   position: relative;
-  padding: 46px 46px 44px;
-  border: 1px solid var(--line);
+  padding: 48px 48px 46px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 28px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
-  backdrop-filter: blur(12px);
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 106, 26, 0.06), transparent 70%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 55%, rgba(255, 255, 255, 0.025));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 36px 80px -48px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(14px);
   overflow: hidden;
+}
+
+.blueprint::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 160, 100, 0.65), transparent);
 }
 
 .bp-tag {
@@ -247,25 +260,28 @@ const carriers = ['Linux 单板计算机', '轻量 RTOS', '精简承载']
 }
 
 .bp-mods span {
-  padding: 12px 8px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.035);
+  padding: 13px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   font-size: 13.5px;
-  color: #e6e2ec;
+  color: #ece8f1;
   text-align: center;
   transition:
     border-color 0.3s var(--ease),
     background 0.3s var(--ease),
     color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
     transform 0.3s var(--ease);
 }
 
 .bp-mods span:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 106, 26, 0.6);
-  background: rgba(255, 106, 26, 0.12);
+  border-color: rgba(255, 128, 54, 0.65);
+  background: linear-gradient(165deg, rgba(255, 106, 26, 0.2), rgba(255, 106, 26, 0.06));
   color: #fff;
+  box-shadow: 0 10px 24px -14px rgba(255, 106, 26, 0.8);
 }
 
 .bp-flow {
@@ -318,10 +334,14 @@ const carriers = ['Linux 单板计算机', '轻量 RTOS', '精简承载']
 .bp-core {
   position: relative;
   padding: 24px 24px 20px;
-  border: 1px solid rgba(255, 106, 26, 0.32);
+  border: 1px solid rgba(255, 126, 52, 0.34);
   border-radius: 18px;
-  background: linear-gradient(180deg, rgba(255, 106, 26, 0.09), rgba(255, 255, 255, 0.02) 70%);
-  box-shadow: inset 0 0 60px rgba(255, 106, 26, 0.05);
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%, rgba(255, 120, 44, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(255, 106, 26, 0.07), rgba(255, 255, 255, 0.015) 70%);
+  box-shadow:
+    inset 0 0 70px rgba(255, 106, 26, 0.06),
+    0 24px 50px -34px rgba(255, 106, 26, 0.5);
   overflow: hidden;
 }
 

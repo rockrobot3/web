@@ -50,11 +50,19 @@ onBeforeUnmount(() => {
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="洛克三号首页" @click="closeMenu">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect x="5" y="7" width="22" height="19" rx="7" />
-          <rect class="mark-eye" x="10" y="14" width="4.4" height="4.4" rx="2.2" />
-          <rect class="mark-eye" x="17.6" y="14" width="4.4" height="4.4" rx="2.2" />
-          <line x1="16" y1="7" x2="16" y2="3" />
-          <circle class="mark-tip" cx="16" cy="2.6" r="2" />
+          <defs>
+            <linearGradient id="brand-shell" x1="0.15" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stop-color="#ffc99c" />
+              <stop offset="55%" stop-color="#ff8a3f" />
+              <stop offset="100%" stop-color="#f05705" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="6.4" width="24" height="21.6" rx="9.4" fill="url(#brand-shell)" />
+          <rect x="9" y="11.4" width="14" height="11.4" rx="5.7" fill="#0b0b10" />
+          <rect x="12" y="14.2" width="3.6" height="5.4" rx="1.8" fill="#ffe0c7" />
+          <rect x="16.4" y="14.2" width="3.6" height="5.4" rx="1.8" fill="#ffe0c7" />
+          <path d="M16 6.4 V3.4" stroke="#ffb27a" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <circle cx="16" cy="2.6" r="1.7" fill="#ffe0c7" />
         </svg>
         <span class="brand-name">洛克三号</span>
       </a>
@@ -142,28 +150,12 @@ onBeforeUnmount(() => {
 .brand-mark {
   width: 30px;
   height: 30px;
-  fill: none;
-  stroke: var(--orange);
-  stroke-width: 1.9;
-  filter: drop-shadow(0 0 8px rgba(255, 106, 26, 0.5));
-}
-
-.mark-eye,
-.mark-tip {
-  fill: var(--orange);
-  stroke: none;
+  filter: drop-shadow(0 0 10px rgba(255, 106, 26, 0.42));
 }
 
 .brand-name {
-  font-size: 18px;
-  letter-spacing: 0.03em;
-}
-
-.brand-en {
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  color: var(--text-muted);
-  margin-top: 2px;
+  font-size: 17px;
+  letter-spacing: 0.04em;
 }
 
 .desktop-nav {
@@ -308,17 +300,13 @@ onBeforeUnmount(() => {
     height: 64px;
   }
 
-  .brand-en {
-    display: none;
-  }
-
   .brand-mark {
     width: 26px;
     height: 26px;
   }
 
   .brand-name {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .menu-toggle {
