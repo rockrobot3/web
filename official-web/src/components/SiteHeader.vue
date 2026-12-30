@@ -57,7 +57,6 @@ onBeforeUnmount(() => {
           <circle class="mark-tip" cx="16" cy="2.6" r="2" />
         </svg>
         <span class="brand-name">洛克三号</span>
-        <span class="brand-en">ROCKROBOT 3</span>
       </a>
 
       <nav class="desktop-nav" aria-label="主导航">

@@ -17,7 +17,6 @@ const cards = [
       <header class="sec-head" v-reveal>
         <span class="sec-label">能力</span>
         <h2 class="sec-title">一台完整的机器人。</h2>
-        <p class="sec-sub">六大能力，彼此解耦，独立更新。</p>
       </header>
 
       <div class="grid" v-reveal="80">

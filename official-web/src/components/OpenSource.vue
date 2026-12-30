@@ -19,7 +19,6 @@ const links = [
       <header class="sec-head" v-reveal>
         <span class="sec-label">开源</span>
         <h2 class="sec-title">开源，从第一天开始。</h2>
-        <p class="sec-sub">Apache-2.0 许可，代码与制品公开可查。</p>
       </header>
 
       <div class="actions" v-reveal>

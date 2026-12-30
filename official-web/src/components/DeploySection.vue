@@ -9,7 +9,6 @@ const platforms = [
     tagline: '系统级承载',
     desc: '承担对话编排与系统能力。',
     hardware: '树莓派 · RK3566',
-    roles: ['对话编排', '本地面板', '系统服务', '远程升级'],
   },
   {
     id: 'esp32',
@@ -17,7 +16,6 @@ const platforms = [
     tagline: '轻量终端',
     desc: '承担语音、表情、动作与配网。',
     hardware: 'ESP32-S3',
-    roles: ['语音采集', '表情显示', '运动控制', '配网连接'],
   },
 ]
 
@@ -38,7 +36,6 @@ const steps = [
       <header class="sec-head" v-reveal>
         <span class="sec-label">部署</span>
         <h2 class="sec-title">换一块板，3 天上机。</h2>
-        <p class="sec-sub">改配置，不改代码。</p>
       </header>
 
       <div class="switcher-wrap" v-reveal>
@@ -117,7 +114,6 @@ const steps = [
             <h3>{{ active.label }}</h3>
             <p>{{ active.desc }}</p>
             <span class="hardware">典型硬件 · {{ active.hardware }}</span>
-            <span class="roles-line">{{ active.roles.join(' / ') }}</span>
           </div>
         </transition>
       </div>
@@ -345,13 +341,6 @@ const steps = [
   margin-top: 22px;
   font-size: 13.5px;
   color: var(--text-muted);
-}
-
-.roles-line {
-  margin-top: 8px;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: #c9c5d0;
 }
 
 .detail-enter-active,

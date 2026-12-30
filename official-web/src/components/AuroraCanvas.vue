@@ -28,10 +28,10 @@ function spawn(): Particle {
   return {
     x: Math.random() * width,
     y: Math.random() * height,
-    r: 0.7 + Math.random() * 2.2,
-    vy: 0.12 + Math.random() * 0.5,
-    vx: (Math.random() - 0.5) * 0.18,
-    alpha: 0.15 + Math.random() * 0.55,
+    r: 0.7 + Math.random() * 2,
+    vy: 0.12 + Math.random() * 0.45,
+    vx: (Math.random() - 0.5) * 0.16,
+    alpha: 0.12 + Math.random() * 0.42,
     phase: Math.random() * Math.PI * 2,
     depth: 0.3 + Math.random() * 0.9,
     warm,
@@ -48,7 +48,7 @@ function resize() {
   canvas.height = Math.floor(height * dpr)
   ctx = canvas.getContext('2d')
   ctx?.setTransform(dpr, 0, 0, dpr, 0, 0)
-  const count = Math.min(80, Math.max(26, Math.floor(width / 18)))
+  const count = Math.min(60, Math.max(20, Math.floor(width / 24)))
   particles = Array.from({ length: count }, spawn)
 }
 

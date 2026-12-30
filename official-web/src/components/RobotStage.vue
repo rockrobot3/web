@@ -4,9 +4,9 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 const moods = [
   { id: 'happy', label: '开心', bubble: '你好，我是洛克三号' },
   { id: 'curious', label: '好奇', bubble: '换芯片？不用改代码' },
-  { id: 'listening', label: '聆听', bubble: '我在听，请说～' },
-  { id: 'thinking', label: '思考', bubble: '3 天完成整机部署' },
-  { id: 'excited', label: '惊喜', bubble: '跨平台，超轻松！' },
+  { id: 'listening', label: '聆听', bubble: '我在听' },
+  { id: 'thinking', label: '思考', bubble: '3 天完成部署' },
+  { id: 'excited', label: '惊喜', bubble: '跨平台，超轻松' },
   { id: 'wink', label: '眨眼', bubble: '安全兜底，从不缺席' },
 ] as const
 
@@ -96,14 +96,21 @@ onBeforeUnmount(() => {
         >
           <defs>
             <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ff6a1a" stop-opacity="0.34" />
+              <stop offset="0%" stop-color="#ff6a1a" stop-opacity="0.26" />
               <stop offset="100%" stop-color="#ff6a1a" stop-opacity="0" />
             </radialGradient>
+            <radialGradient id="visor-grad" cx="50%" cy="38%" r="72%">
+              <stop offset="0%" stop-color="#17161c" />
+              <stop offset="100%" stop-color="#050507" />
+            </radialGradient>
+            <linearGradient id="eye-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffc08f" />
+              <stop offset="55%" stop-color="#ff8a42" />
+              <stop offset="100%" stop-color="#ff5a05" />
+            </linearGradient>
           </defs>
 
           <circle class="halo" cx="220" cy="242" r="200" fill="url(#halo)" />
-          <circle class="orbit" cx="220" cy="242" r="178" />
-          <circle class="orbit orbit-2" cx="220" cy="242" r="206" />
           <ellipse class="ground" cx="220" cy="446" rx="120" ry="11" />
 
           <!-- 聆听声波 -->
@@ -175,7 +182,12 @@ onBeforeUnmount(() => {
 
               <!-- 眼睛：随表情变化 -->
               <g class="eyes" :style="eyeStyle">
-                <template v-if="current.id === 'happy' || current.id === 'listening'">
+                <template v-if="current.id === 'happy'">
+                  <path class="eye-arc" d="M152 204 Q176 176 200 204" />
+                  <path class="eye-arc" d="M240 204 Q264 176 288 204" />
+                </template>
+
+                <template v-else-if="current.id === 'listening'">
                   <g class="eye-blink">
                     <circle class="eye" cx="176" cy="198" r="18" />
                     <circle class="eye-shine" cx="169" cy="191" r="5" />
@@ -187,25 +199,25 @@ onBeforeUnmount(() => {
                 </template>
 
                 <template v-else-if="current.id === 'curious'">
-                  <path class="brow" d="M248 168 q14 -9 28 -2" />
+                  <path class="brow" d="M248 166 q14 -9 28 -2" />
                   <g class="eye-blink">
                     <circle class="eye" cx="176" cy="200" r="19" />
-                    <circle class="eye-shine" cx="169" cy="193" r="5" />
+                    <circle class="eye-shine" cx="170" cy="192" r="5.2" />
                   </g>
                   <g class="eye-blink" style="animation-delay: 0.05s">
-                    <circle class="eye small" cx="264" cy="196" r="14" />
-                    <circle class="eye-shine small" cx="259" cy="191" r="3.6" />
+                    <circle class="eye small" cx="264" cy="196" r="13" />
+                    <circle class="eye-shine small" cx="260" cy="191" r="3.4" />
                   </g>
                 </template>
 
                 <template v-else-if="current.id === 'thinking'">
                   <g class="eye-blink">
                     <circle class="eye squint" cx="176" cy="200" r="15" />
-                    <circle class="eye-shine" cx="171" cy="194" r="4.4" />
+                    <circle class="eye-shine" cx="180" cy="192" r="4.2" />
                   </g>
                   <g class="eye-blink" style="animation-delay: 0.05s">
                     <circle class="eye squint" cx="264" cy="200" r="15" />
-                    <circle class="eye-shine" cx="259" cy="194" r="4.4" />
+                    <circle class="eye-shine" cx="268" cy="192" r="4.2" />
                   </g>
                 </template>
 
@@ -333,7 +345,7 @@ onBeforeUnmount(() => {
 
 .robot-frame {
   width: 100%;
-  max-width: 420px;
+  max-width: clamp(240px, 38vh, 370px);
 }
 
 .robot-btn {
@@ -356,22 +368,6 @@ onBeforeUnmount(() => {
 .halo {
   animation: halo-pulse 4.5s ease-in-out infinite;
   transform-origin: 220px 242px;
-}
-
-.orbit {
-  fill: none;
-  stroke: rgba(255, 106, 26, 0.35);
-  stroke-width: 1.2;
-  stroke-dasharray: 4 10;
-  transform-origin: 220px 242px;
-  animation: spin 30s linear infinite;
-}
-
-.orbit-2 {
-  stroke: rgba(255, 255, 255, 0.09);
-  stroke-dasharray: 2 14;
-  animation-direction: reverse;
-  animation-duration: 40s;
 }
 
 .ground {
@@ -435,8 +431,8 @@ onBeforeUnmount(() => {
 }
 
 .visor {
-  fill: #08080b;
-  stroke: rgba(255, 106, 26, 0.28);
+  fill: url(#visor-grad);
+  stroke: rgba(255, 106, 26, 0.32);
   stroke-width: 1.6;
 }
 
@@ -456,7 +452,7 @@ onBeforeUnmount(() => {
 }
 
 .eye {
-  fill: var(--orange);
+  fill: url(#eye-grad);
   filter: drop-shadow(0 0 12px rgba(255, 106, 26, 0.8));
 }
 
@@ -493,7 +489,7 @@ onBeforeUnmount(() => {
 }
 
 .star-eye {
-  fill: var(--orange);
+  fill: url(#eye-grad);
   filter: drop-shadow(0 0 14px rgba(255, 106, 26, 0.95));
   transform-origin: center;
   transform-box: fill-box;
@@ -876,9 +872,24 @@ onBeforeUnmount(() => {
   }
 }
 
+@media (min-width: 1021px) and (max-height: 800px) {
+  .robot-frame {
+    max-width: 292px;
+  }
+
+  .bubble-row {
+    min-height: 26px;
+    margin-bottom: 2px;
+  }
+
+  .mood-bar {
+    margin-top: 10px;
+  }
+}
+
 @media (max-width: 520px) {
   .robot-frame {
-    max-width: 310px;
+    max-width: 300px;
   }
 
   .bubble {

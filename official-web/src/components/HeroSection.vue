@@ -14,8 +14,8 @@ function onPointerMove(event: PointerEvent) {
     if (!el) return
     const nx = event.clientX / window.innerWidth - 0.5
     const ny = event.clientY / window.innerHeight - 0.5
-    el.style.setProperty('--px', `${nx * 26}px`)
-    el.style.setProperty('--py', `${ny * 20}px`)
+    el.style.setProperty('--px', `${nx * 22}px`)
+    el.style.setProperty('--py', `${ny * 16}px`)
   })
 }
 
@@ -34,27 +34,21 @@ onBeforeUnmount(() => {
     <div class="hero-bg" aria-hidden="true">
       <div class="aurora aurora-a"></div>
       <div class="aurora aurora-b"></div>
-      <div class="beam"></div>
       <AuroraCanvas />
       <div class="vignette"></div>
     </div>
 
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow" v-reveal>
-          <i></i>
-          ROCKROBOT 3 · 洛克三号
-        </span>
-
-        <h1 v-reveal="70">
+        <h1 v-reveal="40">
           同一台机器
           <br />
           <span class="grad-text">跨越芯片边界</span>
         </h1>
 
-        <p class="lede" v-reveal="140">换芯片不改代码，<strong>3 天</strong>完成部署。</p>
+        <p class="lede" v-reveal="120">换芯片不改代码，<strong>3 天</strong>完成部署。</p>
 
-        <div class="actions" v-reveal="200">
+        <div class="actions" v-reveal="180">
           <a class="btn btn-primary" href="#capabilities">
             探索能力
             <span class="btn-arrow" aria-hidden="true">→</span>
@@ -63,22 +57,13 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="hero-stage" v-reveal="260">
-        <div class="stage-ring ring-a" aria-hidden="true"></div>
-        <div class="stage-ring ring-b" aria-hidden="true"></div>
-        <div class="stage-aura" aria-hidden="true"></div>
-        <RobotStage />
+      <div class="hero-stage" v-reveal="240">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="robot-slot">
+          <RobotStage />
+        </div>
+        <div class="stage-floor" aria-hidden="true"></div>
       </div>
-
-      <p class="facts" v-reveal="320">
-        <span><b>3</b> 天完成部署</span>
-        <em></em>
-        <span><b>6</b> 大核心能力</span>
-        <em></em>
-        <span><b>2</b> 类硬件平台</span>
-        <em></em>
-        <span><b>1</b> 套共享代码</span>
-      </p>
     </div>
   </section>
 </template>
@@ -88,8 +73,8 @@ onBeforeUnmount(() => {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 100vh;
-  padding: 132px 0 64px;
+  min-height: min(100vh, 960px);
+  padding: 96px 0 36px;
   overflow: hidden;
   background: var(--bg);
 }
@@ -103,46 +88,47 @@ onBeforeUnmount(() => {
 .aurora {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
   will-change: transform;
-  transition: transform 0.8s var(--ease);
+  transition: transform 0.9s var(--ease);
 }
 
 .aurora-a {
-  top: -280px;
+  top: -340px;
   left: 50%;
-  width: 860px;
-  height: 640px;
-  margin-left: -430px;
-  background: radial-gradient(ellipse at center, rgba(255, 106, 26, 0.36), rgba(255, 106, 26, 0) 68%);
+  width: 1180px;
+  height: 820px;
+  margin-left: -590px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 122, 46, 0.3) 0%,
+    rgba(255, 106, 26, 0.13) 36%,
+    rgba(255, 106, 26, 0.04) 58%,
+    rgba(255, 106, 26, 0) 72%
+  );
+  filter: blur(50px);
   transform: translate(var(--px, 0px), var(--py, 0px));
-  animation: breathe 9s ease-in-out infinite;
+  animation: drift 18s ease-in-out infinite alternate;
 }
 
 .aurora-b {
   bottom: -300px;
-  right: -160px;
-  width: 560px;
-  height: 560px;
-  background: radial-gradient(circle, rgba(255, 150, 80, 0.16), transparent 70%);
+  right: -200px;
+  width: 720px;
+  height: 720px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 148, 70, 0.14) 0%,
+    rgba(255, 106, 26, 0.05) 45%,
+    transparent 70%
+  );
+  filter: blur(70px);
   transform: translate(calc(var(--px, 0px) * -0.6), calc(var(--py, 0px) * -0.6));
-}
-
-.beam {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1px;
-  height: 62%;
-  margin-left: -0.5px;
-  background: linear-gradient(180deg, rgba(255, 138, 69, 0.55), transparent 100%);
-  box-shadow: 0 0 30px 6px rgba(255, 106, 26, 0.14);
 }
 
 .vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 85% 75% at 50% 35%, transparent 42%, rgba(5, 5, 6, 0.82) 100%);
+  background: radial-gradient(ellipse 92% 85% at 50% 34%, transparent 45%, rgba(5, 5, 6, 0.88) 100%);
 }
 
 .hero-inner {
@@ -154,35 +140,29 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
-.eyebrow {
-  display: inline-flex;
+.hero-copy {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 34px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: var(--text-muted);
-}
-
-.eyebrow i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 12px rgba(255, 106, 26, 0.95);
 }
 
 h1 {
-  margin: 0 0 26px;
-  font-size: clamp(48px, 8vw, 104px);
-  line-height: 1.05;
+  margin: 0 0 20px;
+  font-size: clamp(40px, 6.2vw, 86px);
+  line-height: 1.06;
   letter-spacing: -0.05em;
   font-weight: 800;
 }
 
+.grad-text {
+  background: linear-gradient(100deg, #ff7a2e 0%, #ffb27a 58%, #ffe2ca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .lede {
-  font-size: clamp(17px, 1.7vw, 21px);
+  font-size: clamp(15px, 1.5vw, 19px);
   color: var(--text-muted);
 }
 
@@ -196,7 +176,7 @@ h1 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 38px;
+  margin-top: 28px;
 }
 
 .hero-stage {
@@ -204,145 +184,118 @@ h1 {
   display: flex;
   justify-content: center;
   width: 100%;
-  max-width: 720px;
-  margin-top: 24px;
-  padding: 26px 0 8px;
+  margin-top: 18px;
+  padding-bottom: 10px;
 }
 
-.stage-aura {
+.stage-glow {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 620px;
-  height: 620px;
-  margin: -310px 0 0 -310px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 106, 26, 0.15), transparent 64%);
-  filter: blur(24px);
-  animation: aura 7s ease-in-out infinite;
+  width: min(780px, 96vw);
+  height: 440px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 116, 38, 0.24) 0%,
+    rgba(255, 106, 26, 0.09) 38%,
+    transparent 68%
+  );
+  filter: blur(28px);
+  animation: glow 8s ease-in-out infinite;
   pointer-events: none;
 }
 
-.stage-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.ring-a {
-  width: 520px;
-  height: 520px;
-  margin: -252px 0 0 -260px;
-  border-style: dashed;
-  animation: spin 60s linear infinite;
-}
-
-.ring-b {
-  width: 680px;
-  height: 680px;
-  margin: -332px 0 0 -340px;
-  border-color: rgba(255, 106, 26, 0.12);
-}
-
-.facts {
+.robot-slot {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 14px 22px;
-  margin: 26px 0 0;
-  font-size: 13px;
-  color: var(--text-muted);
+  width: 100%;
 }
 
-.facts b {
-  margin-right: 3px;
-  font-size: 17px;
-  font-weight: 700;
-  color: #fff;
-}
-
-.facts em {
-  width: 3px;
-  height: 3px;
+.stage-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: 280px;
+  height: 30px;
+  margin-left: -140px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.26);
+  background: radial-gradient(ellipse at center, rgba(255, 106, 26, 0.32), transparent 70%);
+  filter: blur(12px);
+  opacity: 0.75;
+  pointer-events: none;
 }
 
-@keyframes breathe {
-  0%,
-  100% {
+@keyframes drift {
+  from {
     opacity: 0.85;
+    transform: translate(var(--px, 0px), var(--py, 0px)) scale(1);
   }
 
-  50% {
+  to {
     opacity: 1;
+    transform: translate(calc(var(--px, 0px) + 12px), calc(var(--py, 0px) - 10px)) scale(1.05);
   }
 }
 
-@keyframes aura {
+@keyframes glow {
   0%,
   100% {
-    opacity: 0.75;
-    transform: scale(1);
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1);
   }
 
   50% {
     opacity: 1;
-    transform: scale(1.06);
+    transform: translate(-50%, -50%) scale(1.06);
   }
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@media (max-height: 800px) and (min-width: 1021px) {
+  .hero {
+    padding-top: 84px;
+    padding-bottom: 24px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    margin-bottom: 14px;
+  }
+
+  .actions {
+    margin-top: 22px;
+  }
+
+  .hero-stage {
+    margin-top: 8px;
   }
 }
 
 @media (max-width: 1020px) {
   .hero {
-    padding-top: 116px;
     min-height: 0;
-  }
-
-  .hero-stage {
-    margin-top: 12px;
-  }
-
-  .stage-ring {
-    display: none;
+    padding: 104px 0 48px;
   }
 }
 
 @media (max-width: 640px) {
   .hero {
-    padding: 104px 0 56px;
-  }
-
-  .eyebrow {
-    margin-bottom: 24px;
-    font-size: 11px;
+    padding: 92px 0 40px;
   }
 
   h1 {
-    font-size: 42px;
+    font-size: 38px;
+    margin-bottom: 16px;
   }
 
-  .facts {
-    gap: 10px 14px;
-    margin-top: 18px;
-    font-size: 12.5px;
+  .actions {
+    margin-top: 24px;
   }
 
-  .facts em {
-    display: none;
-  }
-
-  .facts span {
-    min-width: 42%;
+  .hero-stage {
+    margin-top: 12px;
   }
 }
 </style>
