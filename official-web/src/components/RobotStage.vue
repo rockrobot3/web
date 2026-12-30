@@ -302,55 +302,38 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  margin-bottom: 12px;
+  min-height: 34px;
+  margin-bottom: 6px;
 }
 
 .bubble {
-  position: relative;
-  padding: 9px 18px;
-  border: 1px solid rgba(255, 106, 26, 0.4);
-  border-radius: 14px 14px 14px 4px;
-  background: rgba(16, 16, 20, 0.78);
-  backdrop-filter: blur(12px);
+  padding: 4px 14px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--text);
+  letter-spacing: 0.02em;
+  color: #d9d5df;
   white-space: nowrap;
-  box-shadow: 0 16px 38px -20px rgba(255, 106, 26, 0.85);
-}
-
-.bubble::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  width: 10px;
-  height: 10px;
-  background: rgba(16, 16, 20, 0.85);
-  border-right: 1px solid rgba(255, 106, 26, 0.4);
-  border-bottom: 1px solid rgba(255, 106, 26, 0.4);
-  transform: translateX(-50%) rotate(45deg);
+  text-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
 }
 
 .bubble-enter-active,
 .bubble-leave-active {
-  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
 .bubble-enter-from {
   opacity: 0;
-  transform: translateY(8px) scale(0.98);
+  transform: translateY(6px);
 }
 
 .bubble-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-5px);
 }
 
 .robot-frame {
   width: 100%;
-  max-width: 380px;
+  max-width: 420px;
 }
 
 .robot-btn {
@@ -652,37 +635,47 @@ onBeforeUnmount(() => {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 4px 22px;
+  margin-top: 22px;
 }
 
 .mood-btn {
-  padding: 8px 15px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(8px);
+  position: relative;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 500;
-  transition:
-    background 0.25s var(--ease),
-    border-color 0.25s var(--ease),
-    color 0.25s var(--ease),
-    transform 0.25s var(--ease);
+  letter-spacing: 0.06em;
+  transition: color 0.25s var(--ease);
+}
+
+.mood-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--ease);
 }
 
 .mood-btn:hover {
-  border-color: rgba(255, 106, 26, 0.55);
   color: #fff;
-  transform: translateY(-1px);
 }
 
 .mood-btn.active {
-  background: linear-gradient(135deg, #ff7a2e, #ff5a05);
-  border-color: transparent;
-  color: #170b03;
-  font-weight: 700;
+  color: var(--orange-bright);
+  font-weight: 600;
+}
+
+.mood-btn.active::after {
+  transform: scaleX(1);
 }
 
 @keyframes float {
@@ -885,20 +878,21 @@ onBeforeUnmount(() => {
 
 @media (max-width: 520px) {
   .robot-frame {
-    max-width: 320px;
+    max-width: 310px;
   }
 
   .bubble {
     font-size: 13px;
-    padding: 8px 14px;
+    padding: 4px 10px;
   }
 
   .mood-bar {
-    gap: 6px;
+    gap: 2px 14px;
+    margin-top: 16px;
   }
 
   .mood-btn {
-    padding: 7px 12px;
+    padding: 5px 0;
     font-size: 12.5px;
   }
 }

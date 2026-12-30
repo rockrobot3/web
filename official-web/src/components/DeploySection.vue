@@ -116,18 +116,16 @@ const steps = [
             <span class="tagline">{{ active.tagline }}</span>
             <h3>{{ active.label }}</h3>
             <p>{{ active.desc }}</p>
-            <span class="hardware">{{ active.hardware }}</span>
-            <div class="roles">
-              <span v-for="r in active.roles" :key="r">{{ r }}</span>
-            </div>
+            <span class="hardware">典型硬件 · {{ active.hardware }}</span>
+            <span class="roles-line">{{ active.roles.join(' / ') }}</span>
           </div>
         </transition>
       </div>
 
       <div class="steps">
-        <div v-for="(s, i) in steps" :key="s.no" class="step glass" v-reveal="i * 90">
+        <div v-for="(s, i) in steps" :key="s.no" class="step" v-reveal="i * 80">
           <span class="step-no">{{ s.no }}</span>
-          <h3>{{ s.title }}</h3>
+          <span class="step-title">{{ s.title }}</span>
         </div>
       </div>
     </div>
@@ -349,20 +347,11 @@ const steps = [
   color: var(--text-muted);
 }
 
-.roles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.roles span {
-  padding: 7px 14px;
-  border: 1px solid rgba(255, 106, 26, 0.28);
-  border-radius: 999px;
-  background: rgba(255, 106, 26, 0.07);
+.roles-line {
+  margin-top: 8px;
   font-size: 13px;
-  color: #f1d9c8;
+  letter-spacing: 0.04em;
+  color: #c9c5d0;
 }
 
 .detail-enter-active,
@@ -384,31 +373,32 @@ const steps = [
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 16px;
+  margin-top: 28px;
 }
 
 .step {
-  padding: 26px 28px;
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), background 0.3s var(--ease);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 6px;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.3s var(--ease);
 }
 
 .step:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 106, 26, 0.45);
-  background: rgba(255, 106, 26, 0.06);
+  border-top-color: var(--orange);
 }
 
 .step-no {
-  display: block;
-  margin-bottom: 18px;
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.14em;
   color: var(--orange);
 }
 
-.step h3 {
-  font-size: 18px;
+.step-title {
+  font-size: 16px;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -442,24 +432,14 @@ const steps = [
     text-align: center;
   }
 
-  .roles {
-    justify-content: center;
-  }
-
   .steps {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 0;
+    margin-top: 20px;
   }
 
   .step {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 22px 24px;
-  }
-
-  .step-no {
-    margin-bottom: 0;
+    padding: 16px 4px;
   }
 }
 

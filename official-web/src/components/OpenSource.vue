@@ -37,20 +37,19 @@ const links = [
         </a>
       </div>
 
-      <div class="links">
+      <div class="links glass" v-reveal="80">
         <a
-          v-for="(link, i) in links"
+          v-for="link in links"
           :key="link.title"
-          class="link-card glass"
+          class="link-item"
           :href="link.url"
           target="_blank"
           rel="noopener"
-          v-reveal="i * 80"
         >
-          <div class="link-top">
+          <span class="link-top">
             <h3>{{ link.title }}</h3>
             <span class="go" aria-hidden="true">↗</span>
-          </div>
+          </span>
           <span class="url">{{ link.label }}</span>
         </a>
       </div>
@@ -67,7 +66,7 @@ const links = [
   height: 560px;
   margin-left: -450px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 106, 26, 0.16), transparent 68%);
+  background: radial-gradient(ellipse at center, rgba(255, 106, 26, 0.14), transparent 68%);
   filter: blur(70px);
   pointer-events: none;
 }
@@ -77,31 +76,30 @@ const links = [
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 
 .links {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  overflow: hidden;
 }
 
-.link-card {
+.link-item {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 28px;
-  transition:
-    transform 0.35s var(--ease),
-    border-color 0.35s var(--ease),
-    background 0.35s var(--ease);
+  gap: 8px;
+  padding: 26px 28px;
+  border-left: 1px solid var(--line);
+  transition: background 0.3s var(--ease);
 }
 
-.link-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 106, 26, 0.55);
+.link-item:first-child {
+  border-left: 0;
+}
+
+.link-item:hover {
   background: rgba(255, 106, 26, 0.07);
 }
 
@@ -112,17 +110,17 @@ const links = [
 }
 
 .link-top h3 {
-  font-size: 20px;
+  font-size: 19px;
   color: #fff;
 }
 
 .go {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--text-muted);
   transition: transform 0.3s var(--ease), color 0.3s var(--ease);
 }
 
-.link-card:hover .go {
+.link-item:hover .go {
   color: var(--orange);
   transform: translate(3px, -3px);
 }
@@ -130,27 +128,27 @@ const links = [
 .url {
   font-family: var(--mono);
   font-size: 12px;
+  color: var(--text-muted);
+  transition: color 0.3s var(--ease);
+}
+
+.link-item:hover .url {
   color: var(--orange-bright);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   .links {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
 
-  .link-card {
-    flex-direction: row;
-    align-items: center;
-    padding: 22px 24px;
+  .link-item {
+    padding: 20px 24px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 
-  .link-top {
-    flex: 1;
-  }
-
-  .url {
-    display: none;
+  .link-item:first-child {
+    border-top: 0;
   }
 }
 </style>

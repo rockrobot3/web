@@ -1,36 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { vReveal } from '../directives/reveal'
 
-const pillars = [
-  {
-    id: 'mechanism',
-    no: '01',
-    title: '机制与策略分离',
-    desc: '底层只回答如何采样、驱动与保证安全；产品差异通过配置注入。',
-  },
-  {
-    id: 'bus',
-    no: '02',
-    title: '模块零直连',
-    desc: '一切交互经统一事件总线与请求应答完成，模块只依赖能力名。',
-  },
-  {
-    id: 'cross',
-    no: '03',
-    title: '跨系统承载',
-    desc: '同一份机制核，可运行在 Linux 单板机、轻量 RTOS 与精简承载上。',
-  },
-  {
-    id: 'verify',
-    no: '04',
-    title: '启动前校验',
-    desc: '逐项核对契约、机型配置与接线事实，不完整就拒绝启动。',
-  },
-]
-
-const active = ref(0)
 const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
+const coreItems = ['注册表', '硬件抽象', '看门狗', '升级']
+const carriers = ['Linux 单板计算机', '轻量 RTOS', '精简承载']
 </script>
 
 <template>
@@ -43,136 +16,82 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
         <p class="sec-sub">稳定、解耦、可跨平台。</p>
       </header>
 
-      <div class="arch">
-        <div class="pillars" role="tablist" aria-label="架构设计思想" v-reveal>
-          <button
-            v-for="(p, i) in pillars"
-            :key="p.id"
-            type="button"
-            role="tab"
-            class="pillar"
-            :class="{ active: active === i }"
-            :aria-selected="active === i"
-            @click="active = i"
-          >
-            <span class="pillar-no">{{ p.no }}</span>
-            <span class="pillar-title">{{ p.title }}</span>
-            <span class="pillar-arrow" aria-hidden="true">→</span>
-          </button>
-        </div>
+      <div class="blueprint" v-reveal="100">
+        <span class="bp-tag" aria-hidden="true">SYSTEM ARCHITECTURE</span>
+        <div class="bp-dots" aria-hidden="true"></div>
 
-        <div class="panel glass" v-reveal="110">
-          <transition name="panel" mode="out-in">
-            <div :key="active" class="panel-body" role="tabpanel">
-              <div class="panel-copy">
-                <h3>{{ pillars[active].title }}</h3>
-                <p>{{ pillars[active].desc }}</p>
+        <div class="bp-inner">
+          <aside class="bp-rail">
+            <span class="rail-no">04</span>
+            <span class="rail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3 19 6v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <span class="rail-line" aria-hidden="true"></span>
+            <span class="rail-text">启动前校验</span>
+          </aside>
+
+          <div class="bp-main">
+            <div class="bp-layer">
+              <div class="bp-head">
+                <span class="bp-no">02</span>
+                <span class="bp-name">模块层</span>
+                <span class="bp-note">模块零直连</span>
               </div>
-
-              <div class="visual" aria-hidden="true">
-                <template v-if="active === 0">
-                  <div class="split">
-                    <div class="zone">
-                      <span class="zone-tag">机制核</span>
-                      <ul>
-                        <li>采样</li>
-                        <li>驱动</li>
-                        <li>传输</li>
-                        <li>安全</li>
-                      </ul>
-                      <span class="zone-note">稳定 · 纯净</span>
-                    </div>
-                    <div class="inject">
-                      <span>配置注入</span>
-                      <i></i>
-                    </div>
-                    <div class="zone fluid">
-                      <span class="zone-tag">策略层</span>
-                      <ul>
-                        <li>对话剧本</li>
-                        <li>表情策略</li>
-                        <li>产品形态</li>
-                        <li>体验编排</li>
-                      </ul>
-                      <span class="zone-note">可变 · 自由演进</span>
-                    </div>
-                  </div>
-                </template>
-
-                <template v-else-if="active === 1">
-                  <svg class="bus-svg" viewBox="0 0 420 290">
-                    <line
-                      v-for="i in 6"
-                      :key="i"
-                      class="wire"
-                      :x1="210"
-                      :y1="145"
-                      :x2="210 + Math.cos(((i - 1) * Math.PI) / 3 - Math.PI / 2) * 112"
-                      :y2="145 + Math.sin(((i - 1) * Math.PI) / 3 - Math.PI / 2) * 104"
-                    />
-                    <circle class="hub" cx="210" cy="145" r="46" />
-                    <text class="hub-text" x="210" y="150">事件总线</text>
-                    <g v-for="(label, i) in modules" :key="label">
-                      <circle
-                        class="node"
-                        :cx="210 + Math.cos((i * Math.PI) / 3 - Math.PI / 2) * 130"
-                        :cy="145 + Math.sin((i * Math.PI) / 3 - Math.PI / 2) * 114"
-                        r="24"
-                      />
-                      <text
-                        class="node-text"
-                        :x="210 + Math.cos((i * Math.PI) / 3 - Math.PI / 2) * 130"
-                        :y="145 + Math.sin((i * Math.PI) / 3 - Math.PI / 2) * 114 + 4"
-                      >
-                        {{ label }}
-                      </text>
-                    </g>
-                  </svg>
-                </template>
-
-                <template v-else-if="active === 2">
-                  <div class="stack">
-                    <div class="layer">
-                      <span class="layer-name">模块层</span>
-                      <span class="layer-desc">感知 · 执行 · 交互 · 电源 · 连接 · 认知</span>
-                    </div>
-                    <div class="layer strong">
-                      <span class="layer-name">底座层</span>
-                      <span class="layer-desc">事件总线 · 注册表 · 硬件抽象 · 看门狗 · 升级</span>
-                    </div>
-                    <div class="layer column">
-                      <span class="layer-name">承载层</span>
-                      <div class="carriers">
-                        <span>Linux 单板计算机</span>
-                        <span>轻量 RTOS</span>
-                        <span>精简承载</span>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-
-                <template v-else>
-                  <div class="checks">
-                    <div
-                      v-for="(c, i) in ['契约一致性', '机型配置', '接线事实', '能力在位']"
-                      :key="c"
-                      class="check"
-                      :style="{ '--i': i }"
-                    >
-                      <span class="tick">
-                        <svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg>
-                      </span>
-                      {{ c }}
-                    </div>
-                    <div class="verdict">
-                      <strong>全部通过</strong>
-                      <span>机器才允许开始工作</span>
-                    </div>
-                  </div>
-                </template>
+              <div class="bp-mods">
+                <span v-for="m in modules" :key="m">{{ m }}</span>
               </div>
             </div>
-          </transition>
+
+            <div class="bp-flow" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+
+            <div class="bp-core">
+              <div class="bp-head">
+                <span class="bp-no">01</span>
+                <span class="bp-name">底座层</span>
+                <span class="bp-note">机制与策略分离</span>
+              </div>
+              <div class="bus">
+                <div class="bus-main">
+                  <strong>事件总线</strong>
+                  <small>EVENT BUS</small>
+                </div>
+                <span class="bus-side">配置注入</span>
+              </div>
+              <div class="core-items">
+                <span v-for="c in coreItems" :key="c">{{ c }}</span>
+              </div>
+            </div>
+
+            <div class="bp-flow" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+
+            <div class="bp-layer">
+              <div class="bp-head">
+                <span class="bp-no">03</span>
+                <span class="bp-name">承载层</span>
+                <span class="bp-note">跨系统承载</span>
+              </div>
+              <div class="bp-carriers">
+                <span v-for="c in carriers" :key="c">{{ c }}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -182,462 +101,456 @@ const modules = ['语音', '表情', '运动', '电源', '连接', '认知']
 <style scoped>
 .arch-glow {
   position: absolute;
-  top: 10%;
-  left: -240px;
-  width: 620px;
-  height: 620px;
+  top: 12%;
+  left: 50%;
+  width: 820px;
+  height: 560px;
+  margin-left: -410px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 106, 26, 0.12), transparent 68%);
+  background: radial-gradient(ellipse at center, rgba(255, 106, 26, 0.1), transparent 68%);
   filter: blur(90px);
   pointer-events: none;
 }
 
-.arch {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: 20px;
-  align-items: stretch;
-}
-
-.pillars {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.pillar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--text-muted);
-  text-align: left;
-  transition:
-    background 0.3s var(--ease),
-    border-color 0.3s var(--ease),
-    color 0.3s var(--ease),
-    transform 0.3s var(--ease);
-}
-
-.pillar:hover {
-  border-color: rgba(255, 106, 26, 0.5);
-  color: var(--text);
-}
-
-.pillar.active {
-  background: linear-gradient(120deg, rgba(255, 106, 26, 0.18), rgba(255, 106, 26, 0.03));
-  border-color: rgba(255, 106, 26, 0.62);
-  color: #fff;
-  transform: translateX(5px);
-}
-
-.pillar-no {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--orange);
-}
-
-.pillar-title {
-  flex: 1;
-  font-size: 16.5px;
-  font-weight: 600;
-}
-
-.pillar-arrow {
-  opacity: 0;
-  transform: translateX(-6px);
-  color: var(--orange);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
-}
-
-.pillar.active .pillar-arrow {
-  opacity: 1;
-  transform: none;
-}
-
-.panel {
-  overflow: hidden;
-}
-
-.panel-body {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 26px;
-  height: 100%;
-  min-height: 486px;
-  padding: 34px;
-}
-
-.panel-copy h3 {
-  margin-bottom: 10px;
-  font-size: 24px;
-  color: #fff;
-}
-
-.panel-copy p {
-  max-width: 520px;
-  font-size: 14.5px;
-  color: var(--text-muted);
-}
-
-.visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 250px;
-}
-
-.panel-enter-active,
-.panel-leave-active {
-  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
-}
-
-.panel-enter-from {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.panel-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
-}
-
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-}
-
-.zone {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.zone.fluid {
-  background: rgba(255, 106, 26, 0.09);
-  border-color: rgba(255, 106, 26, 0.38);
-}
-
-.zone-tag {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--orange);
-}
-
-.zone ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.zone li {
-  padding: 7px 8px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 12.5px;
-  text-align: center;
-  color: var(--text);
-}
-
-.zone-note {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.inject {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  color: var(--orange);
-  white-space: nowrap;
-}
-
-.inject i {
+.blueprint {
   position: relative;
-  width: 44px;
-  height: 2px;
-  background: rgba(255, 106, 26, 0.25);
+  padding: 46px 46px 44px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  backdrop-filter: blur(12px);
   overflow: hidden;
 }
 
-.inject i::after {
-  content: '';
+.bp-tag {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.24);
+}
+
+.bp-dots {
   position: absolute;
   inset: 0;
-  background: var(--orange);
-  transform: translateX(-100%);
-  animation: flow 1.8s linear infinite;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 20%, transparent 100%);
+  opacity: 0.5;
+  pointer-events: none;
 }
 
-.bus-svg {
-  width: 100%;
-  max-width: 430px;
-  height: auto;
-}
-
-.wire {
-  stroke: rgba(255, 106, 26, 0.4);
-  stroke-width: 1.3;
-  stroke-dasharray: 5 6;
-  animation: dash 2.4s linear infinite;
-}
-
-.hub {
-  fill: rgba(255, 106, 26, 0.16);
-  stroke: var(--orange);
-  stroke-width: 1.6;
-}
-
-.hub-text {
-  fill: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  text-anchor: middle;
-}
-
-.node {
-  fill: #17171c;
-  stroke: rgba(255, 255, 255, 0.2);
-  stroke-width: 1.2;
-}
-
-.node-text {
-  fill: #e9e6e2;
-  font-size: 12px;
-  text-anchor: middle;
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  max-width: 470px;
-}
-
-.layer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 15px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.layer.column {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.layer.strong {
-  border-color: rgba(255, 106, 26, 0.5);
-  background: rgba(255, 106, 26, 0.1);
-}
-
-.layer-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: #fff;
-  white-space: nowrap;
-}
-
-.layer-desc {
-  font-size: 12px;
-  color: var(--text-muted);
-  text-align: right;
-}
-
-.carriers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.carriers span {
-  padding: 5px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 11.5px;
-  color: var(--text);
-}
-
-.checks {
+.bp-inner {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  max-width: 470px;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 22px;
 }
 
-.check {
+.bp-rail {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 13px 15px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 13.5px;
-  color: var(--text);
-  opacity: 0;
-  animation: check-in 0.45s var(--ease) forwards;
-  animation-delay: calc(var(--i) * 0.12s);
+  gap: 12px;
+  padding: 4px 0 2px;
 }
 
-.tick {
+.rail-no {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+}
+
+.rail-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 106, 26, 0.45);
   border-radius: 50%;
-  background: rgba(255, 106, 26, 0.18);
-  color: var(--orange);
-  flex-shrink: 0;
+  background: rgba(255, 106, 26, 0.1);
+  color: var(--orange-bright);
 }
 
-.tick svg {
-  width: 13px;
-  height: 13px;
+.rail-icon svg {
+  width: 17px;
+  height: 17px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.6;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.verdict {
-  grid-column: span 2;
+.rail-line {
+  flex: 1;
+  width: 1px;
+  min-height: 120px;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 106, 26, 0.6),
+    rgba(255, 106, 26, 0.08)
+  );
+  background-size: 1px 12px;
+  animation: rail-dash 1.8s linear infinite;
+}
+
+.rail-text {
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.bp-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bp-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bp-no {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+}
+
+.bp-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.bp-note {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.bp-mods {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bp-mods span {
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 13.5px;
+  color: #e6e2ec;
+  text-align: center;
+  transition:
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.bp-mods span:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 106, 26, 0.6);
+  background: rgba(255, 106, 26, 0.12);
+  color: #fff;
+}
+
+.bp-flow {
+  display: flex;
+  justify-content: space-around;
+  height: 42px;
+  padding: 0 8%;
+}
+
+.bp-flow i {
+  position: relative;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 106, 26, 0.42), rgba(255, 106, 26, 0.1));
+}
+
+.bp-flow i::after {
+  content: '';
+  position: absolute;
+  left: -1.5px;
+  top: -4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--orange-bright);
+  box-shadow: 0 0 10px rgba(255, 106, 26, 0.95);
+  animation: packet 2.4s linear infinite;
+}
+
+.bp-flow i:nth-child(2)::after {
+  animation-delay: -0.4s;
+}
+
+.bp-flow i:nth-child(3)::after {
+  animation-delay: -0.8s;
+}
+
+.bp-flow i:nth-child(4)::after {
+  animation-delay: -1.2s;
+}
+
+.bp-flow i:nth-child(5)::after {
+  animation-delay: -1.6s;
+}
+
+.bp-flow i:nth-child(6)::after {
+  animation-delay: -2s;
+}
+
+.bp-core {
+  position: relative;
+  padding: 24px 24px 20px;
+  border: 1px solid rgba(255, 106, 26, 0.32);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 106, 26, 0.09), rgba(255, 255, 255, 0.02) 70%);
+  box-shadow: inset 0 0 60px rgba(255, 106, 26, 0.05);
+  overflow: hidden;
+}
+
+.bp-core::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 138, 69, 0.9), transparent);
+  animation: scan 4.5s ease-in-out infinite;
+}
+
+.bus {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  margin: 4px 0 16px;
+  border: 1px solid rgba(255, 106, 26, 0.38);
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(255, 106, 26, 0.2), rgba(255, 106, 26, 0.05) 62%, transparent);
+}
+
+.bus-main {
+  display: flex;
+  align-items: baseline;
   gap: 12px;
-  padding: 14px 18px;
-  margin-top: 4px;
+}
+
+.bus-main strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.bus-main small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--orange-bright);
+}
+
+.bus-side {
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 106, 26, 0.35);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 11.5px;
+  color: #f4dcc9;
+  white-space: nowrap;
+}
+
+.core-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.core-items span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #bab5c4;
+}
+
+.core-items span::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: 0.75;
+}
+
+.bp-carriers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bp-carriers span {
+  padding: 11px 18px;
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
-  background: linear-gradient(135deg, #ff7a2e, #ff5a05);
-  color: #170b03;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 13.5px;
+  color: #ded9e6;
+  transition:
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
 }
 
-.verdict strong {
-  font-size: 14px;
+.bp-carriers span:hover {
+  border-color: rgba(255, 106, 26, 0.55);
+  background: rgba(255, 106, 26, 0.1);
+  color: #fff;
 }
 
-.verdict span {
-  font-size: 12.5px;
-  font-weight: 500;
-}
-
-@keyframes flow {
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes dash {
-  to {
-    stroke-dashoffset: -22;
-  }
-}
-
-@keyframes check-in {
-  from {
+@keyframes packet {
+  0% {
+    top: -4px;
     opacity: 0;
-    transform: translateY(8px);
   }
 
-  to {
+  15% {
     opacity: 1;
-    transform: none;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    top: calc(100% - 1px);
+    opacity: 0;
   }
 }
 
-@media (max-width: 960px) {
-  .arch {
-    grid-template-columns: 1fr;
-  }
-
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pillar {
-    padding: 16px 18px;
-  }
-
-  .pillar.active {
-    transform: none;
-  }
-
-  .panel-body {
-    min-height: 0;
-    padding: 28px 24px;
-  }
-
-  .visual {
-    min-height: 220px;
+@keyframes rail-dash {
+  to {
+    background-position: 0 12px;
   }
 }
 
-@media (max-width: 560px) {
-  .pillars {
-    grid-template-columns: 1fr;
+@keyframes scan {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateX(-30%);
   }
 
-  .split {
-    grid-template-columns: 1fr;
+  50% {
+    opacity: 1;
+    transform: translateX(30%);
+  }
+}
+
+@media (max-width: 900px) {
+  .blueprint {
+    padding: 34px 26px 30px;
   }
 
-  .inject {
+  .bp-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .bp-rail {
     flex-direction: row;
-    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
   }
 
-  .inject i {
-    width: 60px;
+  .rail-line {
+    flex: 1;
+    min-height: 0;
+    width: auto;
+    height: 1px;
+    background-image: linear-gradient(90deg, rgba(255, 106, 26, 0.55), rgba(255, 106, 26, 0.05));
+    background-size: 12px 1px;
+    animation: rail-dash-h 1.8s linear infinite;
   }
 
-  .layer {
+  .rail-text {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.14em;
+    order: 5;
+  }
+
+  .bp-mods {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bp-core {
+    padding: 20px 18px 18px;
+  }
+
+  .bus {
+    padding: 14px 16px;
+  }
+
+  .bp-flow {
+    height: 32px;
+    padding: 0 12%;
+  }
+}
+
+@media (max-width: 520px) {
+  .blueprint {
+    padding: 30px 18px 24px;
+    border-radius: 22px;
+  }
+
+  .bp-tag {
+    display: none;
+  }
+
+  .bp-note {
+    font-size: 11px;
+  }
+
+  .bus {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 10px;
   }
 
-  .layer-desc {
-    text-align: left;
+  .bus-side {
+    margin-left: 0;
   }
 
-  .checks {
-    grid-template-columns: 1fr;
+  .bp-carriers span {
+    padding: 10px 14px;
+    font-size: 13px;
   }
+}
 
-  .verdict {
-    grid-column: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+@keyframes rail-dash-h {
+  to {
+    background-position: 12px 0;
   }
 }
 </style>
