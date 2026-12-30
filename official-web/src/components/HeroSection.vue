@@ -165,14 +165,17 @@ h1 {
 
 @media (max-width: 1020px) {
   .hero {
-    min-height: 0;
-    padding: 96px 0 44px;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 96px 0 52px;
   }
 }
 
 @media (max-width: 640px) {
   .hero {
-    padding: 84px 0 32px;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 84px 0 48px;
   }
 
   h1 {
@@ -185,7 +188,7 @@ h1 {
   }
 
   .hero-stage {
-    margin-top: 14px;
+    margin-top: 16px;
   }
 }
 
