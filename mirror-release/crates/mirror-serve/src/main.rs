@@ -13,11 +13,14 @@ fn parse_args() -> Result<Args, String> {
     let mut listen = None;
     let mut it = std::env::args().skip(1);
     while let Some(arg) = it.next() {
-        match arg.as_str() {
-            "--root" => root = Some(it.next().ok_or("--root 缺值")?),
-            "--listen" => listen = Some(it.next().ok_or("--listen 缺值")?),
-            _ => return Err(format!("未知参数 {arg}")),
-        }
+        let slot = if arg == "--root" {
+            &mut root
+        } else if arg == "--listen" {
+            &mut listen
+        } else {
+            return Err(format!("未知参数 {arg}"));
+        };
+        *slot = Some(it.next().ok_or_else(|| format!("{arg} 缺值"))?);
     }
     Ok(Args {
         root: PathBuf::from(root.ok_or("缺少 --root")?),

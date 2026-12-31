@@ -14,38 +14,43 @@ use tokio_util::io::ReaderStream;
 
 /// 将请求路径解析为根目录内的真实文件路径；越界、缺省、目录一律 None。
 pub fn resolve_within(root: &Path, raw: &str) -> Option<PathBuf> {
-    if raw.is_empty()
-        || raw.contains('\\')
-        || raw.contains('\0')
-        || (raw.contains('/') && raw.starts_with('/'))
-    {
+    let bad = [
+        raw.is_empty(),
+        raw.chars().any(|c| matches!(c, '\\' | '\0')),
+        raw.starts_with('/'),
+        raw.split('/').any(|seg| matches!(seg, "" | "..")),
+    ];
+    if bad.iter().any(|x| *x) {
         return None;
     }
-    if raw.split('/').any(|seg| seg == ".." || seg.is_empty()) {
-        return None;
-    }
-    let joined = root.join(raw);
-    let resolved = joined.canonicalize().ok()?;
-    if !resolved.starts_with(root) || !resolved.is_file() {
-        return None;
-    }
-    Some(resolved)
+    let resolved = root.join(raw).canonicalize().ok()?;
+    let ok = [resolved.starts_with(root), resolved.is_file()]
+        .iter()
+        .all(|x| *x);
+    ok.then_some(resolved)
 }
+
+const RR3_MIME: &[(&[&str], &str)] = &[
+    (
+        &["toml", "txt", "sha256", "sig"],
+        "text/plain; charset=utf-8",
+    ),
+    (&["html"], "text/html; charset=utf-8"),
+    (&["json"], "application/json"),
+    (&["svg"], "image/svg+xml"),
+    (&["css"], "text/css; charset=utf-8"),
+    (&["js"], "text/javascript; charset=utf-8"),
+    (&["png"], "image/png"),
+    (&["ico"], "image/x-icon"),
+];
 
 /// 按扩展名映射内容类型；未知扩展名按二进制流处理。
 pub fn content_type(path: &Path) -> &'static str {
-    match path.extension().and_then(|e| e.to_str()) {
-        Some("toml") => "text/plain; charset=utf-8",
-        Some("txt") | Some("sha256") | Some("sig") => "text/plain; charset=utf-8",
-        Some("html") => "text/html; charset=utf-8",
-        Some("json") => "application/json",
-        Some("svg") => "image/svg+xml",
-        Some("css") => "text/css; charset=utf-8",
-        Some("js") => "text/javascript; charset=utf-8",
-        Some("png") => "image/png",
-        Some("ico") => "image/x-icon",
-        _ => "application/octet-stream",
-    }
+    let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
+    RR3_MIME
+        .iter()
+        .find(|(exts, _)| exts.contains(&ext))
+        .map_or("application/octet-stream", |(_, v)| *v)
 }
 
 async fn artifact(State(root): State<PathBuf>, PathArg(raw): PathArg<String>) -> impl IntoResponse {
