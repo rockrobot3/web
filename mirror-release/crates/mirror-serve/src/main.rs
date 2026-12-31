@@ -26,7 +26,7 @@ fn parse_args() -> Result<Args, String> {
 }
 
 #[tokio::main]
-async fn main() {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = match parse_args() {
         Ok(a) => a,
         Err(msg) => {
@@ -38,10 +38,10 @@ async fn main() {
     let root = args
         .root
         .canonicalize()
-        .unwrap_or_else(|e| panic!("镜像根目录不可达 {}: {e}", args.root.display()));
+        .map_err(|e| format!("镜像根目录不可达 {}: {e}", args.root.display()))?;
     let listener = tokio::net::TcpListener::bind(&args.listen)
         .await
-        .unwrap_or_else(|e| panic!("监听 {} 失败: {e}", args.listen));
+        .map_err(|e| format!("监听 {} 失败: {e}", args.listen))?;
     println!(
         "mirror-serve 就绪 root={} listen={}",
         root.display(),
@@ -51,6 +51,6 @@ async fn main() {
         .with_graceful_shutdown(async {
             let _ = tokio::signal::ctrl_c().await;
         })
-        .await
-        .expect("HTTP 服务退出");
+        .await?;
+    Ok(())
 }
