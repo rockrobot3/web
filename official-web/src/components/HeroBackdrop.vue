@@ -15,6 +15,28 @@ let h = 0
 let time = 0
 let last = 0
 let diodes: Diode[] = []
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** 首屏可见区判定：离屏停动画（不空转 rAF，省 CPU/电）。 */
+function inView(): boolean {
+  return window.scrollY < window.innerHeight * 1.3
+}
+
+function startLoop() {
+  if (raf || reduced || !inView()) return
+  last = 0
+  raf = requestAnimationFrame(loop)
+}
+
+function stopLoop() {
+  if (raf) cancelAnimationFrame(raf)
+  raf = 0
+}
+
+function onScroll() {
+  if (inView()) startLoop()
+  else stopLoop()
+}
 
 function buildDiodes() {
   const gap = w < 768 ? 22 : 28
@@ -46,9 +68,8 @@ function resize() {
 
   buildDiodes()
   draw(0)
-  cancelAnimationFrame(raf)
-  last = 0
-  raf = requestAnimationFrame(loop)
+  stopLoop()
+  startLoop()
 }
 
 function drawDiodes() {
@@ -103,21 +124,25 @@ function draw(dt: number) {
 }
 
 function loop(now: number) {
+  raf = 0
+  if (!inView()) return
   if (!last) last = now
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016)
   last = now
-  if (window.scrollY < window.innerHeight * 1.3) draw(dt)
+  draw(dt)
   raf = requestAnimationFrame(loop)
 }
 
 onMounted(() => {
   resize()
   window.addEventListener('resize', resize)
+  window.addEventListener('scroll', onScroll, { passive: true })
 })
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(raf)
+  stopLoop()
   window.removeEventListener('resize', resize)
+  window.removeEventListener('scroll', onScroll)
 })
 </script>
 
