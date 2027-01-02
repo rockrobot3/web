@@ -19,43 +19,46 @@ fn parse_args() -> Result<Option<Args>, String> {
 
 fn parse_args_of(args: &[String]) -> Result<Option<Args>, String> {
     let mut listen = None;
-    let mut i = 0;
-    while i < args.len() {
-        match args[i].as_str() {
+    let mut it = args.iter();
+    while let Some(arg) = it.next() {
+        match arg.as_str() {
             "--help" | "-h" => return Ok(None),
-            "--listen" => {
-                let Some(v) = args.get(i + 1) else {
-                    return Err("--listen 缺值".to_string());
-                };
-                let v = v.trim();
-                if v.is_empty() {
-                    return Err("--listen 地址为空".to_string());
-                }
-                if v.starts_with('-') {
-                    return Err(format!("--listen 缺值：收到疑似开关的 {v}"));
-                }
-                listen = Some(v.to_string());
-                i += 2;
-            }
+            "--listen" => listen = Some(rr3_listen_val(it.next())?),
             other => return Err(format!("未知参数 {other}")),
         }
     }
-    Ok(Some(Args {
-        listen: listen.ok_or("缺少 --listen")?,
-    }))
+    let Some(listen) = listen else {
+        return Err("缺少 --listen".to_string());
+    };
+    Ok(Some(Args { listen }))
 }
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args = match parse_args() {
+fn rr3_listen_val(v: Option<&String>) -> Result<String, String> {
+    let raw = v.map(|s| s.trim()).unwrap_or("");
+    if raw.is_empty() {
+        return Err("--listen 缺值".to_string());
+    }
+    if raw.starts_with('-') {
+        return Err(format!("--listen 缺值：收到疑似开关的 {raw}"));
+    }
+    Ok(raw.to_string())
+}
+
+fn rr3_args() -> Args {
+    match parse_args() {
         Ok(Some(a)) => a,
-        Ok(None) => return Ok(()),
+        Ok(None) => std::process::exit(0),
         Err(msg) => {
             eprintln!("{USAGE}");
             eprintln!("错误: {msg}");
             std::process::exit(2);
         }
-    };
+    }
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args = rr3_args();
     let listener = tokio::net::TcpListener::bind(&args.listen)
         .await
         .map_err(|e| format!("监听 {} 失败: {e}", args.listen))?;

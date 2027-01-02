@@ -21,49 +21,60 @@ fn parse_args() -> Result<Option<Args>, String> {
 }
 
 fn parse_args_of(args: &[String]) -> Result<Option<Args>, String> {
-    let mut root = None;
-    let mut listen = None;
-    let mut i = 0;
-    while i < args.len() {
-        let arg = args[i].as_str();
-        let slot = if arg == "--root" {
-            &mut root
-        } else if arg == "--listen" {
-            &mut listen
-        } else if (arg == "--help") | (arg == "-h") {
+    let (mut root, mut listen) = (None, None);
+    let mut it = args.iter();
+    while let Some(arg) = it.next() {
+        let flag = arg.as_str();
+        if (flag == "--help") | (flag == "-h") {
             return Ok(None);
-        } else {
-            return Err(format!("未知参数 {arg}"));
-        };
-        let Some(v) = args.get(i + 1) else {
-            return Err(format!("{arg} 缺值"));
-        };
-        let v = v.trim();
-        if v.is_empty() {
-            return Err(format!("{arg} 缺值"));
         }
-        if v.starts_with('-') {
-            return Err(format!("{arg} 缺值：收到疑似开关的 {v}"));
+        let value = rr3_arg_val(flag, it.next())?;
+        match flag {
+            "--root" => root = Some(value),
+            "--listen" => listen = Some(value),
+            _ => return Err(format!("未知参数 {flag}")),
         }
-        *slot = Some(v.to_string());
-        i += 2;
     }
+    rr3_args_build(root, listen)
+}
+
+fn rr3_args_build(root: Option<String>, listen: Option<String>) -> Result<Option<Args>, String> {
+    let root = root.ok_or("缺少 --root")?;
+    let listen = listen.ok_or("缺少 --listen")?;
     Ok(Some(Args {
-        root: PathBuf::from(root.ok_or("缺少 --root")?),
-        listen: listen.ok_or("缺少 --listen")?,
+        root: PathBuf::from(root),
+        listen,
     }))
 }
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args = match parse_args() {
-        Ok(Some(a)) => a,
-        Ok(None) => return Ok(()),
+fn rr3_arg_val(arg: &str, v: Option<&String>) -> Result<String, String> {
+    let Some(raw) = v.map(|s| s.trim()) else {
+        return Err(format!("{arg} 缺值"));
+    };
+    if raw.is_empty() {
+        return Err(format!("{arg} 缺值"));
+    }
+    if raw.starts_with('-') {
+        return Err(format!("{arg} 缺值：收到疑似开关的 {raw}"));
+    }
+    Ok(raw.to_string())
+}
+
+fn rr3_cli() -> Option<Args> {
+    match parse_args() {
+        Ok(out) => out,
         Err(msg) => {
             eprintln!("{USAGE}");
             eprintln!("错误: {msg}");
             std::process::exit(2);
         }
+    }
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let Some(args) = rr3_cli() else {
+        return Ok(());
     };
     let root = args
         .root
