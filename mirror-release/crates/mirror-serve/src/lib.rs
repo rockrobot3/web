@@ -13,6 +13,7 @@ use tokio::fs::File;
 use tokio_util::io::ReaderStream;
 
 /// 将请求路径解析为根目录内的真实文件路径；越界、缺省、目录一律 None。
+/// 根路径先规范化：调用方传入符号链接形态的根目录时，与已解析路径同基准比较。
 pub fn resolve_within(root: &Path, raw: &str) -> Option<PathBuf> {
     let bad = [
         raw.is_empty(),
@@ -23,8 +24,9 @@ pub fn resolve_within(root: &Path, raw: &str) -> Option<PathBuf> {
     if bad.iter().any(|x| *x) {
         return None;
     }
+    let root = root.canonicalize().ok()?;
     let resolved = root.join(raw).canonicalize().ok()?;
-    let ok = [resolved.starts_with(root), resolved.is_file()]
+    let ok = [resolved.starts_with(&root), resolved.is_file()]
         .iter()
         .all(|x| *x);
     ok.then_some(resolved)
@@ -57,12 +59,15 @@ async fn artifact(State(root): State<PathBuf>, PathArg(raw): PathArg<String>) ->
     let Some(path) = resolve_within(&root, &raw) else {
         return StatusCode::NOT_FOUND.into_response();
     };
-    let Ok(meta) = tokio::fs::metadata(&path).await else {
-        return StatusCode::NOT_FOUND.into_response();
-    };
     let Ok(file) = File::open(&path).await else {
         return StatusCode::NOT_FOUND.into_response();
     };
+    let Ok(meta) = file.metadata().await else {
+        return StatusCode::NOT_FOUND.into_response();
+    };
+    if !meta.is_file() {
+        return StatusCode::NOT_FOUND.into_response();
+    }
     let mut resp = (StatusCode::OK, Body::from_stream(ReaderStream::new(file))).into_response();
     if let Ok(v) = HeaderValue::from_str(content_type(&path)) {
         resp.headers_mut().insert(header::CONTENT_TYPE, v);
@@ -130,6 +135,20 @@ mod tests {
         std::os::unix::fs::symlink(base.join("dir"), root.join("escape")).unwrap();
         assert!(resolve_within(&root, "dir").is_none());
         assert!(resolve_within(&root, "escape").is_none());
+        fs::remove_dir_all(base).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn resolves_with_symlinked_root() {
+        let (base, root) = stage("rootlink");
+        fs::write(root.join("a.txt"), b"x").unwrap();
+        let link = base.join("rootlink");
+        std::os::unix::fs::symlink(&root, &link).unwrap();
+        assert!(
+            resolve_within(&link, "a.txt").is_some(),
+            "非规范根路径也须可解析"
+        );
         fs::remove_dir_all(base).unwrap();
     }
 
